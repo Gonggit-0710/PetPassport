@@ -1,5 +1,21 @@
 # PawTrip 작업 인수인계
 
+## 인계문서 GitHub 게시·자동 배포 성공 확정 — 2026-12-14 / Codex
+
+사용자 요청에 따라 직전 문서 게시와 실제 자동 배포 성공 결과를 두 웹 저장소에 함께 기록합니다. 아래 '설정만 확인/추가 푸시 시험 없음/배포 결과 확인 예정' 서술은 당시 상태이며, 이후 다음 main 푸시에서 자동 배포까지 확인했습니다.
+
+| 사이트 | GitHub main에 게시된 문서 커밋 | Cloudflare 활성 버전 | 실제 결과 |
+|---|---|---|---|
+| PawTrip / Gonggit-0710/PetPassport | bc361e976f09d7d51563de7b7b7c81d05a8e283c | 608a2c17 | 문서 main 푸시 → 자동 빌드·배포 → Ready 성공 |
+| GoGoGong / Gonggit-0710/GoGoGong-web | 39ca6c1aa5fcc61477e5407083cc78f3e4c7e5f2 | 12c12649 | 문서 main 푸시 → 대기열 → 자동 배포 → Ready 성공 |
+
+- PawTrip 게시 문서5개: docs/HANDOFF.md, docs/MIGRATION-BASELINE-2026-12-14.md, docs/MIGRATION-COMPLETED-2026-12-14.md, docs/baseline/dns-pawtrip.us-2026-12-14.txt, docs/baseline/dns-gogogong.us-2026-12-14.txt. GoGoGong은 docs/HANDOFF.md1개. 두 저장소 모두 로컬 HEAD/origin/main 일치0/0 및 작업 폴더 깨끗함 확인.
+- 직전 게시·배포에서 사이트 소스/방침/광고 파일/메일/yami/DNS/Pages 설정은 변경하지 않았습니다. PetPassport의 기존 Pages와 Pages 워크플로는 계속 꺼짐, yami-playground의 Pages는 유지됩니다.
+- 공개 응답 재검수: pawtrip.us200, gogogong.us200, yami.pawtrip.us200, pawtrip.us/games/→https://gogogong.us/301. 실제 자동 배포는 GitHub Pages와 독립적으로 작동함을 확인했습니다.
+- 증거: C:\Dev\PetPassport\handoff-pawtrip-deployed.jpg / handoff-gogogong-deployed.jpg. 운영 소스 최초 이전 커밋과 위 문서 커밋을 구분합니다.
+- 이 절은 위 성공 확정 결과를 보존하는 후속 문서 변경이며, 사용자 명시 요청으로 docs/HANDOFF.md만 다시 커밋·푸시합니다. 위 커밋/버전은 이 후속 푸시의 식별자가 아닙니다. 후속 자동 배포 결과는 완료 후 대화에서 별도로 보고하며, 기록 자체를 재기록하기 위한 추가 푸시는 만들지 않습니다.
+
+
 ## 인계문서 GitHub 공유본 — 2026-12-14 / Codex
 
 사용자의 '인계문서 깃허브 저장소에 업데이트' 요청으로 이 인계본을 해당 저장소 main에 커밋·푸시합니다. 아래 '로컬 저장만/미커밋/미푸시' 기록은 각 작성 시점의 이력입니다. 운영 소스 변경 없이 문서만 공유하며, main 푸시로 실행되는 Cloudflare 자동 배포의 결과는 이번 게시 후 별도로 확인합니다. 메일·yami·Pages 설정은 이 문서 게시에서 변경하지 않습니다.
