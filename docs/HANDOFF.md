@@ -1,5 +1,190 @@
 # PawTrip 작업 인수인계
 
+## 인계문서 GitHub 공유본 — 2026-12-14 / Codex
+
+사용자의 '인계문서 깃허브 저장소에 업데이트' 요청으로 이 인계본을 해당 저장소 main에 커밋·푸시합니다. 아래 '로컬 저장만/미커밋/미푸시' 기록은 각 작성 시점의 이력입니다. 운영 소스 변경 없이 문서만 공유하며, main 푸시로 실행되는 Cloudflare 자동 배포의 결과는 이번 게시 후 별도로 확인합니다. 메일·yami·Pages 설정은 이 문서 게시에서 변경하지 않습니다.
+
+
+## 다음 작업자가 먼저 읽을 현재 운영 상태 — 2026-12-14 / Codex
+
+사용자 요청으로 이날의 이전·후속 확인을 종합한 최종 인계입니다. 아래 과거 기록의 '배포 대기', 'Pages 유지', '메일 실패 원인 미확인'은 작업 당시 상태이며, 현재 상태는 이 절과 [이전 완료 상세 보고서](MIGRATION-COMPLETED-2026-12-14.md)를 기준으로 합니다.
+
+| 사이트 | 수정할 로컬 저장소 | GitHub / 운영 브랜치 | 현재 호스팅 |
+|---|---|---|---|
+| pawtrip.us·www.pawtrip.us | C:\Dev\PetPassport\PetPassport | Gonggit-0710/PetPassport / main | Cloudflare Workers: pawtrip-web |
+| gogogong.us | C:\Dev\GoGoGong-web | Gonggit-0710/GoGoGong-web / main | Cloudflare Workers: gogogong-web |
+| yami.pawtrip.us | 이번 작업에서 수정하지 않음 | Gonggit-0710/yami-playground / main | 기존 별도 GitHub Pages 유지 |
+
+### 앞으로 수정하고 게시하는 방법
+
+1. 해당 저장소의 AGENTS.md·HANDOFF.md를 읽고 로컬 변경을 보존합니다. PawLog 편집은 PAWLOG-WRITING-GUIDE.md도 따릅니다. 게임 Unity 프로젝트 수정과 웹 저장소 수정은 별개입니다.
+2. PawTrip은 원본 HTML/JS/CSS, 규정 원본 data.json, PawLog 원본/생성기를 수정하고 기존 생성·검사를 실행합니다. 생성된 국가·항공사 HTML만 직접 바꾸지 않습니다. GoGoGong은 별도 웹 저장소의 public/를 수정하고 `python tools/check_site.py`로 검사합니다.
+3. 사용자에게 필요한 미리보기·검토를 제공한 뒤 승인된 변경을 올바른 저장소 main에 커밋·푸시합니다. 기본 커밋·푸시는 사용자가 GitHub Desktop으로 진행하며, 에이전트 직접 게시 요청이 있으면 그 범위를 따릅니다.
+4. Cloudflare가 GitHub 푸시를 받아 자동 빌드·배포합니다. 로컬 저장/커밋만으로는 운영 반영되지 않습니다. 두 Worker Settings → Builds에서 저장소·Production branch main·Disable builds=false 확인 완료. PawTrip Include paths는 `*`여서 문서만 푸시해도 빌드 대상입니다. 다른 브랜치·Preview URL을 운영 배포 완료로 해석하지 않습니다.
+5. Cloudflare Workers & Pages → 해당 Worker → Deployments에서 새 커밋의 Ready/성공 여부를 확인하고 실제 도메인을 검수합니다. 이번에는 자동 배포 설정과 최초 운영 배포를 확인했으며, 확인만을 위한 추가 테스트 커밋·푸시는 만들지 않았습니다.
+
+PawTrip Cloudflare 빌드 명령(루트 `/`):
+
+```sh
+python3 tools/build_pages.py && python3 -m unittest discover -s tools -p 'test_*.py' && python3 tools/prepare_site.py && python3 tools/check_release.py
+```
+
+배포 명령:
+
+```sh
+npx wrangler deploy --name pawtrip-web --assets ./_site --compatibility-date 2026-12-01
+```
+
+`_site/`는 무시되는 생성물입니다. `_site` 안만 수정해 푸시하려고 하지 않습니다. 빌드 설정은 현재 Cloudflare 대시보드에 있으며, PawTrip 저장소에는 Wrangler 설정 파일을 새로 추가하지 않았습니다. GoGoGong은 기존 wrangler.jsonc가 public/를 지정하고 배포 명령은 `npx wrangler deploy`입니다. GoGoGong Cloudflare 빌드 명령은 비어 있으므로 check_site.py를 자동 실행한다고 오해하지 않습니다.
+
+### 종료한 것과 유지할 것
+
+- PetPassport GitHub Pages Branch=None, UI Disabled. `.github/workflows/pages.yml`의 Build and deploy PawTrip도 GitHub UI에서 수동 Disabled. YAML·소스·커밋 이력은 삭제하지 않았습니다. Cloudflare Git 빌드는 독립적으로 계속 켜져 있으므로 Pages를 다시 켤 필요가 없습니다.
+- yami-playground의 Pages와 CNAME, 두 도메인의 MX·SPF·DKIM·기타 TXT·메일 전달 규칙은 보존합니다. 사이트 수정이나 배포 때문에 메일 설정을 바꾸지 않습니다.
+- pawtrip.us의 첫 규칙 Games to GoGoGong: `/games`·`/games/*` → 접두사만 뺀 gogogong.us 주소로301, 쿼리와 브라우저 앵커 보존. 두 번째 WWW to PawTrip: www → 루트301. `/gamesXYZ/`, 루트 app-ads.txt, yami는 게임 규칙에서 제외됩니다. 상세 표현식은 완료 보고서5절에 있습니다.
+- 두 사이트 RUM·이메일 주소 난독화는 꺼짐 유지. PawTrip 기존 GA는 유지하고 GoGoGong·게임 방침에는 분석/추적/자동 삽입 스크립트를 넣지 않습니다.
+- 게임 방침3개 원본 바이트와 #ko/#en, 양쪽 루트 app-ads.txt의200·text/plain·59바이트·원본 MD5를 보존합니다. GoGoGong 정책/광고 해시는 완료 보고서6절 및 게임 웹 저장소 인계에 있습니다.
+
+### 검증·남은 확인·저장 상태
+
+- 기존 Pages 종료 뒤 PawTrip/PawLog/My Dog/GoGoGong/현재 방침200, 게임301·www301 유지. PawTrip Hero 정상. yami는200·GitHub.com 응답·MD5 7b4763ce010ad766f29874fe162607f7로 이전 전후 동일. 메일·인증 TXT·yami DNS 전후 정확 동일.
+- 메일 실패20회는 Google Play 안내 메일1통의 재시도였습니다. Gmail 일시 제한421/4.7.28,20회 모두 SPF/DKIM/DMARC pass. 12월11일07:06:12 PST 최종 Forwarded 성공으로 오늘 이전 전에 종료됐습니다. 사용자 받은편지함 위치·새 시험 수신은 미검증이며 실제 로그의 개인 목적지 주소/메시지 ID는 문서에 복사하지 않습니다.
+- 로컬/Cloudflare PawTrip22개 테스트·공개125개 검사와 GoGoGong check_site 통과. 운영 모바일375/1440 검사는 별도 재실행하지 않았습니다. `/privacy.html`은 Cloudflare 기본307 `/privacy`→200, 없는 경로는빈본문404인 차이를 상세 보고서에 남겼습니다.
+- 배포 소스: PawTrip c43795b7fbcef65c9ca77fd18f770394c87078de / GoGoGong4966c2d9d63af26828f14c9ebfd4333609eb4a50. 실제 호스팅 설정 변경과 이 문서 저장을 새 소스 커밋으로 혼동하지 않습니다.
+- 증거는 C:\Dev\PetPassport\pages-retired-verification.json, pages-disabled.jpg, pages-workflow-disabled.jpg 및 완료 보고서7절. 민감한 로그·비밀키·토큰을 공개 파일이나 문서에 추가하지 않습니다.
+- 이번 정리는 HANDOFF.md와 완료 상세 보고서, C:\Dev\GoGoGong-web\docs\HANDOFF.md의 로컬 문서 갱신입니다. 기존 미커밋 기준 문서/DNS 내보내기는 보존했으며 커밋·푸시·재배포는 하지 않았습니다. 되돌리기 전에 완료 보고서9절과 Pages 재활성화 조건을 읽습니다.
+
+## PetPassport 기존 GitHub Pages 종료 완료 — 2026-12-14 / Codex
+
+- 사용자 명시 요청으로 Gonggit-0710/PetPassport 저장소의 Pages Branch를 None으로 저장. GitHub UI 'GitHub Pages is currently disabled' 확인. 브랜치 기반 기본 Pages 배포도 중단 상태.
+- 동일 저장소 Actions의 Build and deploy PawTrip(.github/workflows/pages.yml)만 Disable workflow 적용. UI 'This workflow was disabled manually'·Disabled·Enable workflow 표시 확인. 전체 Actions/다른 저장소/Cloudflare Git 빌드는 끄지 않음. 저장소 파일/워크플로 YAML 삭제·수정 및 커밋·푸시 없음.
+- yami는 별도 Gonggit-0710/yami-playground Pages에서 계속 운영. 해당 저장소 설정·DNS·메일은 변경하지 않음. pawtrip.us·www.pawtrip.us·gogogong.us Cloudflare 연결도 유지.
+- 종료 뒤 HTTP: PawTrip/PawLog/My Dog/GoGoGong/현재 게임 방침200·Server cloudflare. /games/→gogogong.us/301, www→pawtrip.us/301. pawtrip.us/app-ads200·59바이트·원본MD5 유지. yami200·Server GitHub.com·96843바이트·MD5 7b4763ce010ad766f29874fe162607f7 이전과 같음.
+- 메일 MX·SPF·DKIM·루트 인증TXT·DMARC상태·yami CNAME을 이전 전 JSON과 대조해 동일 확인. 브라우저에서 PawTrip Hero readyState4/error없음 및 yami 제목/화면 정상 확인. 실제 메일 발송/수신 시험 추가 없음.
+- 증거 C:\Dev\PetPassport\pages-retired-verification.json, pages-disabled.jpg, pages-workflow-disabled.jpg. 이 완료 기록은 로컬 문서 변경이며 커밋·푸시하지 않음.
+- 이제 PawTrip과 GoGoGong 웹 호스팅은 모두 Cloudflare Workers, yami만 기존 별도 GitHub Pages. GitHub 저장소는 소스 보관·Cloudflare 자동 빌드 연결을 위해 유지.
+- 아래 이전 기록의 'GitHub Pages 켜짐 유지'는 종료 전 상태. T1 롤백이 필요하면 PetPassport Pages main/root·사용자 지정 도메인 pawtrip.us를 다시 설정하고 필요 시 워크플로를 활성화해 게시 성공을 확인한 후 기존 웹 DNS를 복원해야 함. 메일/yami는 롤백 대상 아님.
+
+
+## 메일 실패20회 원인 확인 — 2026-12-14 / Codex (설정 변경 없음)
+
+- Cloudflare Email Routing 최근7일 활동21행 전수 확인: 전부 동일 Message-ID·동일 Google Play 안내 메일1통(help@pawtrip.us 수신)의 실패20회와 최종 Forwarded1회. 메일20통 유실로 해석하면 안 됨.
+- 실패20회 상세를 모두 펼쳐 확인: 수신 Gmail 서버의 임시 오류421/4.7.28, 비정상적인 원치 않는 메일 전송량 감지에 따른 일시적 rate limit. 모두 SPF/DKIM/DMARC pass, ARC none. DNS/인증 실패가 사유로 기록된 건은 없음. Gmail 내부에서 어떤 IP/평판/신호 때문에 제한했는지는 이 로그로 확정 불가.
+- 최초 실패2026-12-09 12:11:16 PST, 마지막 실패12-11 03:40:53 PST, 최종 전달성공12-11 07:06:12 PST. 오늘12-14 사이트 이전 전에 이미 종료된 지연 사건. 최근24시간 로그는 없음. Forwarded는 서버 전달 성공이며 받은편지함/스팸함 위치·사용자 열람까지 확인한 것은 아님.
+- 메일 설정·DNS·라우팅·목적지 및 사이트 설정 변경 없음, 시험 메일 발송 없음. 외부에 개별 로그/목적지 개인 주소/메시지 식별자를 게시하거나 저장소 문서에 복사하지 않음.
+
+
+## T1 PawTrip 이전 + G2 게임 301 적용 완료 — 2026-12-14 / Codex
+
+- 사용자 요청 및 저장소 접근/HTML 자동 삽입 해제/웹 DNS5개 교체의 개별 승인 후 pawtrip.us와 www.pawtrip.us를 Worker pawtrip-web Production으로 이전 완료. 배포 소스 c43795b7fbcef65c9ca77fd18f770394c87078de, 빌드83ff8f2d-590e-4af6-a0d7-64e1e933bff1, 버전8d06ff81. 소스 커밋·푸시 없음, 기존 GitHub Pages 유지.
+- Games to GoGoGong301 첫 번째, WWW to PawTrip301 두 번째 활성. /games 및 /games/*는 접두사만 제거한 gogogong.us 주소로 쿼리·브라우저 앵커 보존, /gamesXYZ/·app-ads·yami 제외. 기존 방침#ko/#en 및 두 보관판의 실브라우저 이동 확인. 양 도메인 루트 app-ads200/text/plain/59바이트/MD5 d362ad8553fff731fac93f6c6e8b857a 유지, 게임 방침3개 원본 MD5 일치.
+- 메일 MX·SPF·DKIM·루트 인증TXT와 yami CNAME 전후 동일. Email Routing Enabled/Locked. yami200·내용MD5 7b4763ce010ad766f29874fe162607f7 전후 동일. 메일 전달 설정·주소·시험 발송 변경 없음. 실제 수신은 미검증이며 대시보드 최근7일 실패20건은 별도 확인 필요(이전 원인으로 판정하지 않음).
+- 로컬/Cloudflare 자동테스트22개 및125공개파일 검사 통과. 실홈119154바이트 이전본 동일, Hero/로고/PawLog/GA 로드 정상. 자동 분석/난독화 삽입0. 운영 HTTP59개+누락된 /games 별도 검사 통과. 기존 /privacy.html은 Cloudflare 기본307 /privacy→200, 없는 경로는빈본문404 차이 기록. 개인 저장 정보 및 게임 원본·문장·규정일 변경 없음.
+- 세부 설정/검증/증거/되돌리기/남은 일: C:\Dev\PetPassport\PetPassport\docs\MIGRATION-COMPLETED-2026-12-14.md. 이 기록들은 로컬 문서 변경만 추가하며 커밋·푸시하지 않음. 아래 T1/G2 대기 표는 이전 시점 기록.
+
+
+## G1 gogogong.us 도메인 연결·실주소 검증 완료 — 2026-12-14 / Codex
+
+- 사용자 요청으로 Worker gogogong-web Production에 루트 사용자 지정 도메인 https://gogogong.us/ 연결 완료. HTTPS 실페이지 정상. 기존 배포 커밋 4966c2d9d63af26828f14c9ebfd4333609eb4a50 그대로, 코드 수정·추가 커밋·푸시 없음.
+- 연결 직후 Cloudflare 기본 RUM beacon 자동 삽입으로 HTML 367바이트 증가를 발견. 첫 비활성화는 자동 승인 검토가 명시 승인 범위 밖이라는 이유로 거부. 사용자가 '승인, gogogong.us RUM 비활성화'로 명시 승인한 뒤 비활성화 완료(UI RUM is currently disabled for this zone.). gogogong.us 웹 캐시 Purge Everything 후 자동 스크립트0·원본 바이트 일치 재검증 완료. 이메일 주소 난독화는 기존 꺼짐 상태 확인, 변경 없음.
+- 실제 도메인의 목록·소개·방침3개·app-ads 모두 HTTP200/리디렉션 없음, 없는 경로404. HTML/광고 응답 금지어·스크립트0. 현재 방침 MD5 287567f94ef06eced90468f614aa1ddd, 10-21 1d0ba5360df42d78953e0afc04c2aa21, 10-12 4b9add50e8a8f96b98bd590927b74b11. app-ads59바이트/text/plain; charset=utf-8/MD5 d362ad8553fff731fac93f6c6e8b857a. 전부 로컬과 바이트 일치.
+- 브라우저 #ko 약0.28px/#en 약-0.31px 이동·현재/보관3페이지 링크 목적지·각 실페이지 열림 확인. 게임 소개 이미지15개 정상, 영상2개 readyState4/error없음. 모바일375/PC1440 viewport override 호출이 실제 innerWidth2560에 적용되지 않아 이번 턴 모바일 재검증으로 인정하지 않음(기존 로컬375/1440 기록 유지). py -3 -B tools/check_site.py 사용자 환경 실행 통과(샌드박스 Python 설치 조회 실패 후 읽기 전용 재실행).
+- 메일 MX3개·SPF TXT·DKIM TXT를 연결 전후 대조하여 정확히 동일. DMARC는 전후 모두 NXDOMAIN. Email Routing Enabled, DNS records Locked, 규칙3개/목적지2개 유지. 메일 설정·주소·전달 규칙 변경 및 시험 메일 발송 없음. 실제 수신 시험은 미실행이므로 수신까지 검증했다고 해석하지 않음.
+- 증거 C:\Dev\PetPassport\gogogong-domain-http-check.json, gogogong-mail-dns-before.json, gogogong-mail-dns-after.json, gogogong-domain-live.jpg. before JSON의 DMARC null 항목은 비교 시 빈 배열로 정규화함.
+- G1 도메인 연결 완료. pawtrip.us·yami DNS/기존 사이트/301은 변경하지 않음. T1+G2는 기존 결정대로 별도 승인 후 함께 진행. 이 완료 기록은 로컬 문서만 추가하며 커밋·푸시하지 않음. 아래 이전 '도메인 대기' 기록은 과거 상태.
+
+
+## G1 Cloudflare Workers Git 연결·임시 배포 완료 — 2026-12-14 / Codex
+
+- 사용자 요청으로 비공개 Gonggit-0710/GoGoGong-web 저장소를 Cloudflare Workers에 연결하고 gogogong-web 생성·main 첫 배포 완료. GitHub 앱은 한 저장소만 선택했고 실제 메타데이터 읽기/관리·검사·코드·배포·PR 읽기·쓰기 권한을 사용자에게 제시하여 최종 승인받음. 최초 로그인은 사용자가 직접 완료.
+- 빌드 명령 비움, 배포 npx wrangler deploy, 루트 /, 자산 public/, 서버 코드 없음. 첫 빌드4bfb20cb-1870-4580-9bb0-106b9d8974f8 성공. Cloudflare 관리형 빌드 토큰 자동 생성(비밀 값 조회·기록 없음). Production workers.dev 활성화, Preview URL도 함께 활성화됨.
+- 임시 주소 https://gogogong-web.eunjasunggong.workers.dev/ 에서 목록·소개·현재/보관 방침3개/app-ads 응답200·리디렉션 없음, 없는 경로404. 방침3개 MD5 및 app-ads59바이트/MD5 d362ad8553fff731fac93f6c6e8b857a/text/plain 정확 일치. 응답 HTML 스크립트·금지어0. 브라우저에서 현재판 #ko/#en 직접 이동·두 언어 표시·보관판 왕복 링크 확인. 이번 임시 운영 검수에서375px 검사는 재실행하지 않음.
+- gogogong.us 사용자 지정 도메인·DNS·메일 설정·pawtrip.us·yami·301 규칙은 변경하지 않음. G1의 저장소 연결·임시 배포는 완료, gogogong.us 연결·실주소 검증은 남음. 다음은 도메인 연결을 사용자 승인 후 진행하고, T1+G2는 기존 계획대로 준비·승인 후 함께 실행.
+- 증거 C:\Dev\PetPassport\gogogong-workers-http-check.json 및 gogogong-workers-live.jpg. GoGoGong-web/docs/HANDOFF.md에도 완료 기록. 이 기록들은 로컬 문서 수정이며 커밋·푸시하지 않음.
+
+## GoGoGong-web GitHub 게시 완료 — 2026-12-14 / Codex
+
+- 사용자 직접 작업 요청 및 정확한 대상·파일 범위의 명시 승인 후 GitHub Desktop으로 비공개 저장소 https://github.com/Gonggit-0710/GoGoGong-web 생성·업로드 완료. 추적 파일38개와 기존 커밋 이력 게시. 로컬 폴더 C:\Dev\GoGoGong-web, origin 연결 완료.
+- Desktop 잠금 표시·게시 완료 상태 및 로컬 HEAD/origin/main 4966c2d9d63af26828f14c9ebfd4333609eb4a50 일치 확인. 기존 PawTrip의 미커밋 문서4개와 사이트 코드는 건드리지 않음(이 인계 추가만 예외).
+- Cloudflare 연결·웹사이트 배포·DNS·도메인·301 규칙 변경 없음. 다음 단계: Cloudflare Workers Git 연결 → workers.dev 검증 → gogogong.us 연결·검수. G2와 T1은 기존 계획대로 별도 승인 후 함께 진행.
+- 이 기록과 GoGoGong-web의 완료 기록은 게시 뒤 추가한 로컬 문서 변경이며 아직 커밋·푸시하지 않음. 아래 GitHub 원격 없음/게시 대기는 이 작업 이전 상태.
+
+## 게임 페이지 gogogong.us 이전·여행 사이트 Cloudflare 이전 — 진행 중(G1 배포 대기) 2026-12-14 10:3x PT / Claude
+
+### 1. 목적과 범위
+- (1) 게임 페이지를 pawtrip.us/games/에서 gogogong.us로 옮김(G1 새 사이트 → G2 옛 주소 301). (2) 여행 사이트 pawtrip.us를 GitHub Pages에서 Cloudflare 동적 호스팅(Workers)으로 옮김(T1).
+- 지시서 원문: 사용자가 대화에 붙인 '홈페이지 담당' 지시서(게임 기획 창 작성). 지난 지시서 C:\Dev\Not the Vacuum\release\pawtrip-games-handoff.md의 8장은 이번 일로 대신함.
+- 스토어(Play Console·App Store Connect)·AdMob 설정은 이 창에서 바꾸지 않음(게임 기획 창 담당).
+
+### 2. 단계별 상태
+| 단계 | 상태 |
+|---|---|
+| A 기준 기록 | **완료** — docs/MIGRATION-BASELINE-2026-12-14.md, docs/baseline/dns-*.txt |
+| G1 gogogong.us 사이트 만들기·로컬 확인 | **완료** — C:\Dev\GoGoGong-web, 로컬 커밋만(원격 없음) |
+| G1★ 배포·실주소 확인 | **대기** — 사용자가 GitHub Desktop Publish → Cloudflare 연결 → gogogong.us 사용자 지정 도메인 추가 중 |
+| G2★ /games/ 301 규칙 | **대기** — 사용자 결정으로 T1과 함께 |
+| T1★ 여행 사이트 이전 | **대기** — 계획만 있음(아래 6) |
+| 끝 보고(지시서 5장 형식) | 대기 |
+
+### 3. 지금까지 한 일
+- **운영 상태 기록(바꾸기 전)**: 게임 주소 5개·app-ads.txt 모두 200, 리디렉션 없음, app-ads.txt text/plain 59바이트 md5 d362ad8553fff731fac93f6c6e8b857a. 방침 3파일은 게임 원본 = 이 저장소 = 운영 게시본, md5가 지시서 1장 값과 같음(멈출 이유 없음). 없는 /games/ 경로는 404.
+- **Cloudflare 기록(사용자 캡처·내보내기)**: DNS 두 영역 원본 저장. pawtrip.us 웹 기록은 A×4(GitHub Pages)·www CNAME 모두 DNS만(회색). Email Routing 규칙·SSL 모드(둘 다 Full)·Web Analytics(두 영역 모두 등록 없음)·난독화 상태 기록. gogogong.us에는 웹 기록 없음, 메일 기록(MX·DKIM·SPF)과 사용 중인 주소 3개가 있음.
+- **설정 변경 1건(사용자가 직접)**: gogogong.us '이메일 주소 난독화' 끔(09:05 PT). pawtrip.us는 아직 켜져 있음(지금은 DNS만이라 작동 안 함).
+- **G1 사이트**: C:\Dev\GoGoGong-web\public. 방침 3파일·app-ads.txt 바이트 그대로, 새 아이콘(final_v3_5 play_512·full_1024), 스크린샷 screenshots_v35 ko/en 01~05(720×1280 WebP, 내용 수정 없음), 홍보 영상 16:9 ko·en mp4 원본 그대로(faststart 확인)와 첫 화면 정지 그림, '이렇게 놀아요' 지시서 문구 그대로, 기존 승인 소개 문장 그대로, 스토어 글자 링크(매개변수 없음), 법적 문구, '출시 후 제공' 줄 삭제, 제목 ko 'GoGoGong 게임'/en 'Games by GoGoGong', 바닥글 '© GoGoGong', 연락처 help@pawtrip.us. 서버 코드 없음(wrangler.jsonc에 main 없음), _headers로 app-ads.txt text/plain. .gitattributes로 방침·app-ads 줄바꿈 변환 금지.
+- **검증(로컬)**: tools/check_site.py 통과(방침 md5 3개, app-ads md5, 금지어 0, script·iframe·추적 흔적 0, 링크·#위치 정상, 스토어 링크 각 2회). Chromium 375px·1440px 가로 넘침 0, 이미지 깨짐 0, 방침 #ko·#en 위치 0px.
+- **확인한 외부 사실**: App Store 짧은 주소 apps.apple.com/app/id6822975270 → 실제 앱 페이지로 열림(짧은 주소 사용). Apple 배지 규칙·법적 문구는 developer.apple.com/app-store/marketing/guidelines, Google은 Partner Marketing Hub(play.google.com/intl/…/badges/가 여기로 이동).
+
+### 4. 사용자 결정(2026-12-14)
+- gogogong.us 원본: 새 폴더 C:\Dev\GoGoGong-web + 새 GitHub 저장소 → Cloudflare 연결.
+- 스토어 표시: 두 스토어 모두 글자 링크(Google 배지는 Partner Marketing Hub 가입·기밀 유지 동의가 있어야 받을 수 있어 받지 못함. Google 규칙상 Play 배지가 다른 배지보다 작으면 안 되므로 Apple도 글자로 맞춤).
+- 스크린샷: 같은 장면 5장씩(en_06은 한국어 짝이 없어 뺌).
+- G2(리디렉션)는 T1과 함께 — GitHub Pages 기록을 주황(프록시)으로 바꾸면 GitHub 인증서 갱신이 깨질 수 있어서.
+- yami.pawtrip.us(CNAME → gonggit-0710.github.io)는 사용자의 베타 게임 페이지 → 이번 이전 범위 아님, 손대지 않음.
+
+### 5. 지켜야 할 것(바꾸지 말 것)
+- 보고·기록은 한국어만. 사용자 실명·개인 메일 주소·홈 경로는 문서에 쓰지 않음(Email Routing 목적지·개인 이름 주소는 기록하지 않았음).
+- 게임 폴더(C:\Dev\Not the Vacuum, C:\Unity\Projects\Not the Vacuum)는 읽기·복사만. 이번 세션도 읽기 전용으로만 연결.
+- 방침 문장 한 글자도 바꾸지 않음. #ko·#en 유지. 방침 md5: 현재판 287567f94ef06eced90468f614aa1ddd / 2026-10-21 1d0ba5360df42d78953e0afc04c2aa21 / 2026-10-12 4b9add50e8a8f96b98bd590927b74b11.
+- 설치된 앱이 https://pawtrip.us/games/not-the-vacuum/privacy/#ko·#en 을 영원히 엶 → 옛 주소는 영구 301로 새 주소 같은 위치에(조각 #은 브라우저가 이어 붙임).
+- **pawtrip.us/app-ads.txt는 어떤 경우에도 리디렉션하지 않음**: 도메인 맨 위, text/plain, 200, 바이트 그대로. gogogong.us/app-ads.txt도 같은 바이트.
+- gogogong.us에 서버 코드·쿠키·방문 분석(Cloudflare Web Analytics 포함)·외부 추적 스크립트·YouTube 끼워 넣기 금지. 필요해지면 멈추고 보고.
+- 금지어 0건(게임 페이지 전체): 지뢰·Minesweeper·Windows·mine(단어)·flag·깃발. 광고 종류 약속 표현, 다른 게임 이름, '어린이용'·'키즈' 금지.
+- T1에서 DNS는 GitHub Pages용 A×4·www CNAME만 바꿈. MX·TXT(DKIM·SPF·Search Console·GitHub 인증)·Email Routing·yami CNAME 손대지 않음.
+- GitHub Pages 저장소·배포는 T1 확인이 끝날 때까지 지우거나 끄지 않음(되돌릴 길).
+- ★ 단계(배포·리디렉션 켜기·DNS 바꾸기)는 사용자 'OK' 뒤에만. 커밋·푸시는 사용자가 GitHub Desktop으로.
+
+### 6. 다음 할 일(순서)
+1. **G1★ 배포(사용자 진행 중)**: GitHub Desktop에서 C:\Dev\GoGoGong-web 추가 → Publish repository(비공개 권장) → Cloudflare Workers & Pages → 저장소 가져오기(빌드 명령 비움, 배포 명령 기본 npx wrangler deploy) → 사용자 지정 도메인 gogogong.us 추가.
+2. **G1 실주소 확인(Claude)**: 모든 페이지 200, /not-the-vacuum/privacy/#ko·#en 위치, 보관판 링크 왕복, 방침 3파일 md5 = 5장 값, app-ads.txt md5 = d362ad85…·text/plain·리디렉션 없음, 금지어 0, 스크립트 0(Cloudflare가 끼워 넣는 것 포함), 375px·PC 화면. gogogong.us 주소로 시험 메일 1통(권장).
+3. **T1 준비(OK 전)**:
+   - 여행 사이트용 Workers 설정 초안: 빌드 = build_pages.py → unittest → prepare_site.py → check_release.py, 자산 폴더 _site, 서버 코드 없이 시작. 파일당 25MiB 제한 확인(히어로 영상 포함).
+   - workers.dev 임시 주소에 먼저 올려 기존 페이지 상태 코드·app-ads.txt md5·/mycard/·/blog/ 이동·sw.js·GA(운영 도메인에서만 로드) 비교.
+   - **www 처리**: 지금은 GitHub Pages가 www → 맨 위 도메인으로 보내 줌. 이전 뒤에도 같은 동작이 되도록 www도 사용자 지정 도메인에 넣거나 www→pawtrip.us 301 규칙 필요.
+   - pawtrip.us '이메일 주소 난독화'를 T1 전에 끄기(사용자 OK 필요) — 켜 둔 채 프록시가 되면 여행 페이지에도 스크립트가 끼어듦.
+   - G2 규칙 초안(pawtrip.us 영역 Redirect Rules, 301, 쿼리 유지): 조건 http.host in {"pawtrip.us" "www.pawtrip.us"} 이고 경로가 "/games" 또는 "/games/"로 시작 → 대상 concat("https://gogogong.us", substring(경로, 6)) 꼴로 나머지 경로 유지("/games"·"/games/" → https://gogogong.us/). /app-ads.txt는 조건에 걸리지 않음을 시험으로 확인. 규칙 만들 때 기존 규칙 목록도 다시 확인(Overview 캡처에는 템플릿만 보였음).
+   - T1 시간대: DNS 바꾼 뒤 인증서가 붙기까지 몇 분 접속 오류 가능 → 방문 적은 시간 제안.
+4. **T1★ + G2★ 실행(OK 뒤)**: 사용자 지정 도메인 연결로 A·www 교체 → 리디렉션 규칙 켜기 → 확인: 실제 브라우저에서 옛 …/privacy/#ko·#en → 새 같은 위치, 보관판 2개, /games/ 아래 아무 경로, pawtrip.us/app-ads.txt 200·text/plain·리디렉션 없음·md5 그대로, 여행 기존 페이지 상태 코드 비교, DNS 전·후 비교표, help@pawtrip.us와 pawtrip.us 다른 주소 시험 메일 수신(사용자 확인).
+5. **끝 보고**(지시서 5장 형식 그대로 1~10항)와 이 문서·GoGoGong-web docs/HANDOFF.md 기록. 스크린샷 대체 텍스트 10개 목록 포함.
+6. T1 확인이 끝난 뒤에만 GitHub Pages 끄기 여부를 사용자와 결정.
+
+### 7. 주의할 것·발견한 점
+- **작업 환경 제약**: 클라우드 작업 공간과 PC 셸 모두 pawtrip.us·gogogong.us에 직접 접속이 막혀 있음(curl 불가). 운영 확인은 앱 내장 브라우저에서 fetch로 함(사이트 승인 필요). Claude in Chrome은 이번 세션에 연결되지 않았고, 내장 브라우저에서는 Cloudflare Google 로그인이 안 됨 → Cloudflare 화면은 사용자 캡처로 받음. 이 작업 공간의 gh 로그인은 유효하지 않아 GitHub 새 저장소는 사용자가 만듦.
+- **홍보 영상 끝 화면**이 "지금 Google Play에서 만나요 / Out now on Google Play"로 App Store 언급이 없음. 영상은 고치지 않음 → 게임 기획 창에 전달할 사항.
+- screenshots_v35는 한국어 5장·영어 6장으로 수가 다름.
+- gogogong.us 난독화 화면의 '⚙ 1'은 기본값 표시로 보이나, 경로별 설정 규칙 여부는 배포 뒤 md5·스크립트 0으로 확인해야 함.
+- help@gogogong.us가 이미 있음. 지시서대로 연락처는 help@pawtrip.us 유지. 옮길지는 스토어·방침 문구와 함께 게임 기획 창에서 결정할 일(남은 일).
+- G1~G2 사이에는 같은 게임 페이지가 두 도메인에 함께 열림(각자 자기 canonical). 짧은 기간이라 문제 작음.
+- 방침 HTML 안 링크는 모두 상대 경로라 새 도메인에서도 보관판 링크가 깨지지 않음(확인함).
+- 이 저장소의 sw.js는 /games·/games/*·/app-ads.txt를 서비스 워커 처리에서 이미 빼 둠 → 리디렉션이 네트워크에서 그대로 보임. T1 때 sw.js를 바꾸지 않는 한 유지.
+
+### 8. 되돌리는 법
+- G1: Cloudflare에서 gogogong.us 사용자 지정 도메인을 빼면 웹 기록이 사라짐(메일 기록은 그대로). pawtrip.us에는 영향 없음.
+- G2: pawtrip.us 영역 Redirect Rules에서 해당 규칙 끄기 → 옛 /games/가 다시 그대로 열림(T1 뒤라면 새 호스팅에도 games 폴더가 남아 있어야 함 — T1 첫 배포에서는 games를 빼지 않을 것).
+- T1: docs/baseline/dns-pawtrip.us-2026-12-14.txt의 A×4(185.199.108~111.153)·www CNAME(gonggit-0710.github.io)을 DNS만(회색)으로 되돌림. GitHub Pages가 켜져 있어야 함.
+
+### 9. 이번에 이 저장소에서 바뀐 파일(커밋·푸시 안 함)
+- docs/MIGRATION-BASELINE-2026-12-14.md(새), docs/baseline/dns-pawtrip.us-2026-12-14.txt·dns-gogogong.us-2026-12-14.txt(새, 사용자 제공 원본), 이 문서. 사이트 코드·games·app-ads.txt 변경 없음.
+
 ## 변경 이력 페이지 확인일 수정 — 2026-11-01 / Claude (클라우드 세션)
 
 - 문제: 사용자 제보. `/changes/` 페이지가 2026.11.01 변경 기록을 보여 주면서 확인일은 고정값 VERIFIED(2026-10-08)로 표시.
