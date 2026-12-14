@@ -10,7 +10,7 @@ from rule_pages import pages as rule_pages
 from seo import page_metadata, breadcrumbs_html, static_menu, update_home, discovery, sitemap_dates
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERIFIED = '2026-10-08'
+VERIFIED = '2026-12-14'
 SITE = 'https://pawtrip.us'
 
 def ext(url, title):
@@ -135,12 +135,12 @@ D_AIR = [
   ('아시아나항공', '케이지 포함 7kg 이하', '32×45×21cm 이내 (소프트 높이 26cm, 눌러서 21cm)',
    '가능 · 케이지 포함 45kg 이하 (세 변 합 285cm·높이 84cm)',
    '32kg 이하 30,000원 · 32kg 초과~45kg 60,000원 (2022-05-01 발권분)', '출발 24시간 전(영업일 기준)까지 예약센터 1588-8000 확약',
-   ['1인당 기내 1마리 또는 위탁 2마리', '단두종 위탁 중단 (2019-07-01부)', '김포·제주·광주·여수·대구·청주 공항 카운터에서 케이지 구매 가능 (아시아나 탑승 45,000원)'],
+   ['성인 1인당 기내 1마리·위탁 2마리, 생후 16주 이상', '2026-12-17 통합 예정. 변경 편명과 반려동물 확약, 통합 후 적용 요금·조건을 대한항공에 확인', '단두종 위탁 중단 (2019-07-01부)'],
    [('https://flyasiana.com/C/KR/KO/contents/traveling-with-pets','아시아나항공 반려동물 동반')]),
   ('제주항공', '케이지 포함 9kg 이하', '세 변 합 100cm 이하, 가로 37cm·높이 23cm 이하 (소프트 높이 28cm)',
    '불가 (기내만)', '25,000원 (1인 1마리, 구간당)', '고객센터 1599-1500 또는 홈페이지·앱',
    ['성인 1명당 1마리, 항공기당 최대 6마리'],
-   [('https://www.jejuair.net/ko/linkService/help/main.do','제주항공 반려동물 운송 서비스')]),
+   [('https://www.jejuair.net/ko/linkService/help/main.do?index=5','제주항공 반려동물 운송 서비스')]),
   ('진에어', '케이지 포함 9kg 이내 (B737·B777)', '세 변 합 115cm, 높이 20cm (소프트 26cm)',
    'B777 운항편만 · 케이지 포함 45kg 이내, 생후 16주 이상, 1인 2마리(항공기당 5마리)',
    '기내 20,000원 · 위탁 ~32kg 30,000원 / 33~45kg 60,000원', '공항 카운터 수속 (웹·모바일·키오스크 체크인 불가)',
@@ -150,7 +150,7 @@ D_AIR = [
    '불가 (기내만)', '30,000원 (공항 결제)', '온라인: 출발 1일 전까지 · 전화: 출발 2시간 30분 전까지 · 현장: 수속 마감 전까지',
    ['성인 1인 1마리, 국내선 한 편당 6마리, 비즈니스 존 반입 불가'],
    [('https://www.trinityairways.com/app/serviceInfo/contents/1070','트리니티항공 트리니티 펫')]),
-  ('에어부산', '케이지 포함 9kg 이하', '세 변 합 115cm 미만, 가로 41·세로 21·높이 24cm 이내',
+  ('에어부산', '케이지 포함 9kg 이하', '세 변 합 115cm, 투명볼·손잡이 포함 높이 24cm 이내 (소프트 26cm, 눌러서 24cm)',
    '국내선만 가능 · 케이지 포함 32kg (세 변 합 246cm·높이 84cm). 위탁 요금은 공식 페이지에 없음',
    '기내 20,000원 (편도 구간당)', '홈페이지 예약 시 또는 나의 예약조회 → 부가서비스, 예약센터 1666-3060',
    ['1인당 1마리, 창가 좌석 배정'],
@@ -165,11 +165,11 @@ def domestic_body():
         <ul class="dots" style="margin-top:10px">{''.join(f'<li>{html.escape(x)}</li>' for x in nt)}</ul><div class="links" style="margin-top:10px">{''.join(ext(u,t) for u,t in src)}</div></section>''' for n,c,cs,ck,fee,ap,nt,src in D_AIR)
     return f'''
       <nav class="toc" aria-label="이 페이지 목차"><a class="link" href="#air">국내선 항공</a><a class="link" href="#rail">KTX·SRT</a><a class="link" href="#etc">버스·여객선</a></nav>
-      <div class="callout info"><strong>먼저 알아둘 것</strong>국내선은 대부분 <b>케이지 포함 7~9kg</b>까지만 기내에 함께 탈 수 있고, 확인한 6개 항공사 중 위탁(화물칸)을 받는 곳은 대한항공·아시아나·진에어(B777 운항편)·에어부산입니다. 모든 항공사가 <b>사전 신청·확약</b>을 요구하며, 확약 없이 공항에 가면 탑승할 수 없습니다.</div>
+      <div class="callout info"><strong>먼저 알아둘 것</strong>국내선은 대부분 <b>케이지 포함 7~9kg</b>까지만 기내에 함께 탈 수 있고, 확인한 6개 항공사 중 위탁(화물칸)을 받는 곳은 대한항공·아시아나·진에어(B777 운항편)·에어부산입니다. 편명별 운송 가능 여부를 미리 확인하세요. 일부 항공사는 현장 신청도 받지만 마리 수 제한 때문에 탑승을 보장하지 않습니다.</div>
       <h2 id="air">국내선 항공사 (김포·제주 등)</h2>
       <div class="air-grid">{rows}</div>
       <p class="hint">요금은 각 항공사 공식 페이지 기준 반려동물 운송 요금이며 항공권·수하물 요금과 별개입니다. 무게는 모두 케이지를 포함한 총무게입니다.</p>
-      <div class="callout"><strong>확인 대기</strong>{"·".join(D_PENDING)}은 공식 페이지 내용을 아직 직접 확인하지 못해 수치를 싣지 않았습니다. 예약 전 각 항공사에 확인하세요.</div>
+      <div class="callout"><strong>확인 대기</strong>{"·".join(D_PENDING)}은 규격·운항편·최신 요금 전체의 대조를 마치지 않아 수치를 싣지 않았습니다. 예약 전 각 항공사에 확인하세요.</div>
 
       <h2 id="rail">KTX · SRT</h2>
       <div class="blocks two">
@@ -183,8 +183,9 @@ def domestic_body():
         <div class="block"><h4>KTX · 일반열차 (코레일)</h4><ul class="checks">
           <li><span>여객운송약관 휴대품 조항: 다른 승객에게 위해나 불편을 끼칠 염려가 없고 <b>필요한 예방접종을 한</b> 애완용 동물을 <b>전용가방 등에 넣은 경우</b> 휴대할 수 있습니다</span></li>
           <li><span>휴대품은 좌석이나 통로를 차지하지 않는 2개 이내입니다</span></li>
-          <li><span>약관에 이동장 크기·무게 수치는 없습니다. 큰 이동장이면 코레일 고객센터(1544-7788)에 먼저 확인하세요</span></li></ul>
-          <div class="links">{ext('https://www.letskorail.com','코레일 (약관: 한국철도공사 여객운송약관 휴대품 조항)')}</div></div>
+          <li><span>공식 FAQ에 따라 반려동물의 별도 좌석이 필요하면 어른 운임으로 발매합니다</span></li>
+          <li><span>약관에 이동장 크기·무게 수치는 없습니다. 큰 이동장이면 코레일 고객센터(1588-7788)에 먼저 확인하세요</span></li></ul>
+          <div class="links">{ext('https://www.letskorail.com','코레일 (약관: 한국철도공사 여객운송약관 휴대품 조항)')}{ext('https://info.korail.com/info/selectBbsNttList.do?bbsNo=205&key=817&searchCtgry=%ED%9C%B4%EB%8C%80%ED%92%88','코레일 공식 FAQ: 반려동물 동승·별도 좌석')}</div></div>
       </div>
       <p class="hint">예방접종 증명서는 요구받을 수 있으니 사진이나 <a href="/mydog/">펫 카드의 서류 사본</a>으로 챙겨 두세요.</p>
 
@@ -210,11 +211,15 @@ def titer_body():
         <li><span>정부 발표 기준으로, 해외 검사기관에 보낼 때 약 30만 원·약 4주가 걸리던 것이 검역본부 검사로 <b>약 11만 원·약 2주</b>로 줄어들 것으로 기대된다고 밝혔습니다. 실제 청구액은 신청 시스템에서 확인하세요.</span></li>
         <li><span>문의: 신청 시스템 Q&amp;A 게시판 또는 02-2650-0657</span></li>
       </ul>
-      <div class="callout"><strong>다른 나라는 각국 인정 기관인지 확인</strong>EU·영국·호주 등은 각자 인정하는 검사기관 목록이 있습니다. 위 지정은 일본 기준이므로, 다른 목적지는 국가별 규정과 담당 동물병원에서 인정 기관인지 먼저 확인하세요.</div>
+      <h2 id="eu">EU행: 2026년 11월부터 서울에서도 검사 가능</h2>
+      <p>검역본부 서울지역본부가 2026년 10월 30일 KOLAS 인정을 받아 11월부터 EU행 광견병 항체검사가 가능해졌습니다. 동물병원 수의사가 신청 시스템으로 의뢰합니다. 정부 발표는 검사 기간이 약 10일로 단축될 것으로 기대한다고 설명하며, 민원처리 기한은 접수일부터 15일(주말·공휴일 제외)입니다. 실제 발급일은 검사기관에 확인하세요.</p>
+      <p>검역본부 검사 수수료는 두당 110,000원이며 동물병원의 채혈·검체 발송 비용은 별도입니다. 일본의 채혈 후 180일, EU의 증명서 발급 전 90일 등 국가별 대기 기간은 검사 처리 기간과 별개입니다.</p>
+      <div class="callout"><strong>목적지 인정 기관 확인</strong>EU·영국·호주·싱가포르 등은 인정 기관과 검사 방법이 서로 다릅니다. 국가별 규정과 담당 동물병원에서 목적지에 맞는 기관인지 확인한 뒤 의뢰하세요. 필리핀도 2027-01-01 이후 SPSIC 신청에는 RNATT가 필요합니다.</div>
       <div class="links">
         {ext('https://kvma.or.kr/kvma_info?num=1457&tbl=0','대한수의사회 · 일본 지정 검사기관 안내 (2025-09-02)')}
         {ext('https://eiec.kdi.re.kr/policy/materialView.do?num=270032','농림축산식품부 발표 요약 (KDI 경제정보센터, 2025-08-21)')}
         {ext('https://www.gov.kr/portal/service/serviceInfo/PTR000051622','정부24 · 광견병 항체 검사 신청 시스템')}
+        {ext('https://www.mafra.go.kr/bbs/home/792/611182/download.do','농식품부·검역본부: EU행 서울 검사와 최신 Q&A (2026-11-03)')}
       </div>
       <h2 id="wait">나라별 대기 기간</h2>
       <p>채혈 후 기다려야 하는 기간과 가장 빠른 출국일은 <a href="/#plan">일정 계산</a>에 채혈일을 넣으면 바로 나옵니다. 나라별 원문 요건은 <a href="/countries/">국가별 규정</a>에서 확인하세요.</p>'''
@@ -245,7 +250,8 @@ def local_body():
           <li><span>이동장 최대 <b>19×14×10.5인치</b> (약 48×36×27cm)</span></li>
           <li><span>대부분 노선에서 <b>7시간 이내</b> 여정만 가능, 구간마다 요금 부과 (노선별 상이, 예약 시 표시)</span></li>
           <li><span>예약 필수, 승객 1인당 1마리, 이동장 1개에 1마리</span></li>
-          <li><span>Coach·Acela 비즈니스석만 가능 (Acela 1등석·침대칸·식당칸 불가), Auto Train 불가</span></li></ul>
+          <li><span>Coach·Acela 비즈니스석만 가능 (Acela 1등석·침대칸·식당칸 불가), Auto Train·Gold Runner·Amtrak Connection 및 지정 캐나다 구간 불가</span></li>
+          <li><span>여정 7시간에는 환승 대기시간도 포함합니다. 생후 8주 이상·필요 예방접종 완료, 건강·면책 서류를 준비하세요</span></li></ul>
           <div class="links">{ext('https://www.amtrak.com/pets','Amtrak Pets on Trains')}</div></div>
         <div class="block"><h4>국립공원 (NPS)</h4><ul class="checks">
           <li><span>반려동물은 항상 케이지에 넣거나 <b>6피트(약 1.8m) 이하</b> 리드줄로 묶어야 합니다 (연방규정 36 CFR 2.15)</span></li>
@@ -256,6 +262,13 @@ def local_body():
 
 # ------------------------------------------------------------------ 변경 이력
 CHANGES = [
+  ('2026-12-14', ['12월 누락 점검 보완: 12개국·국제선 6개 항공사, 국내선 6곳·철도·현지 이동·귀국 검역 공식 안내 재대조',
+                  '싱가포르: 12월 1일 시행 AQC 숙박료 S$36/44, 이동료 S$75, 검사 예약 5영업일·하드 케이지 안내',
+                  'EU: 채혈부터 증명서 발급까지 최소 90일 기준과 일정 계산 정정. 11월부터 검역본부 서울에서도 EU행 항체검사 가능',
+                  '필리핀: 현재 첫 접종·추가 접종 조건 구분, 2027년 신규 SPSIC의 RNATT·Form 1·18주·11일 심사 및 2026년 승인 허가 경과 규정',
+                  '중국: 항체검사 1년 유효기간과 임상검사 시점, 추가 접종으로 유효기간 연장 안 됨. 독일 귀국 시 비발생 지역 면제 안내',
+                  '호주: RNATT 12개월 유효·별도 신원 확인 방문, 추가 검사·기생충 구제·최종 검사 일정 보완',
+                  '트리니티 운송 불가 노선 최신 목록, 에어부산 케이지, 코레일 별도 좌석 요금 및 아시아나 통합 예정 안내 보완']),
   ('2026-11-01', ['프랑스·독일(EU): 2026-10-01부터 규정 2026/705 새 증명서 서식, 구 서식은 10-01 이전 발급분만 2027-03-31까지 인정. 보호자 선언서 첨부',
                   '호주: 브루셀라 캐니스 조건 추가 (미중성화견 45일 이내 검사, 채혈 21일 전부터 교배 금지)',
                   "일본: '900'으로 시작하는 마이크로칩 중복 공지, '900202' 칩 불인정",
@@ -333,9 +346,11 @@ COST_JS = r'''<script>
     else if(best) lines.push(['항공 운송 (가장 저렴한 '+esc(best.name)+' '+esc(best.how)+')', best.fee*k, '편도 · '+k+'마리']);
     else lines.push(['항공 운송', null, '이 무게·조건으로 요금표가 있는 국적 항공사가 없습니다']);
     lines.push(['출국 검역증명서 수수료', FEE_EXPORT*k, '개·고양이 신청건당 1만 원, 마리마다 신청한다고 가정']);
-    if(TITER.indexOf(c.id) >= 0 && $('cTiter').checked) lines.push(['광견병 항체가 검사 (검역본부)', FEE_TITER*k, '정부 발표 예상 금액, 실제 청구액은 신청 시스템 확인']);
+    if(TITER.indexOf(c.id) >= 0 && $('cTiter').checked) lines.push(['광견병 항체가 검사 (검역본부)', FEE_TITER*k, '두당 110,000원, 채혈·검체 발송 별도. 목적지 인정 기관 확인']);
     if(c.id === 'th') foreign.push('태국 도착 시 승인서·수입허가서 1마리당 500바트 × '+k);
-    if(c.id === 'sg' || c.id === 'au') foreign.push(esc(c.name)+' 도착 후 격리 시설 비용 별도 (공식 요금 확인 후 추가 예정)');
+    if(c.id === 'sg') foreign.push('싱가포르 AQC: 1마리 1일 선풍기실 S$36·냉방실 S$44, 최소 30일. 운송 S$75 별도 (2026-12-01 시행). 면허·검사·진료 등 추가 비용 별도');
+    if(c.id === 'au') foreign.push('호주 수입허가·격리 시설·화물 운송 비용 별도. DAFF 허가와 공식 견적으로 확인');
+    if(c.id === 'ph') foreign.push('필리핀: 2027-01-01 이후 SPSIC 신청은 RNATT·Form 1 추가 비용 필요. 검역본부 항체검사 두당 110,000원(채혈·발송 별도)은 위 합계에 포함하지 않음. 2026년 승인 허가 경과 규정 확인');
     var vet = ['vChip','vVac','vCert','vBlood'].reduce(function(s,id){ return s + (parseInt($(id).value,10)||0); }, 0);
     if(vet) lines.push(['동물병원 비용 (직접 입력)', vet, '']);
     var total = lines.reduce(function(s,l){ return s + (l[1]||0); }, 0);
@@ -343,7 +358,7 @@ COST_JS = r'''<script>
       + '<table class="fees" style="margin-top:12px"><tbody>' + lines.map(function(l){ return '<tr><th>'+l[0]+(l[2]?'<br><span class="hint">'+l[2]+'</span>':'')+'</th><td>'+(l[1]!=null?won(l[1]):'—')+'</td></tr>'; }).join('') + '</tbody></table>'
       + (foreign.length ? '<h3 class="sec-h">원화로 더하지 않은 비용</h3><ul class="dots">'+foreign.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>' : '')
       + (opts.filter(function(o){return o!==best;}).length ? '<h3 class="sec-h">다른 항공사</h3><ul class="dots">'+opts.filter(function(o){return o!==best;}).map(function(o){ return '<li>'+esc(o.name)+' '+esc(o.how)+(o.fee!=null?' · '+won(o.fee*k):'')+'</li>'; }).join('')+'</ul>' : '')
-      + '<p class="hint" style="margin-top:12px">항공 요금: 각 항공사 공식 요금표 (확인일 '+esc(D.meta.verified)+'), 검역 수수료: 가축전염병 예방법 시행규칙 별표 19 (찾기쉬운 생활법령, 2026-09-15 기준). 단두종·노선 제한은 <a href="/#flights">항공편 선택</a>에서 자세히 확인하세요.</p>';
+      + '<p class="hint" style="margin-top:12px">항공 요금: 각 항공사 공식 요금표 (확인일 '+esc(D.meta.verified)+'), 출국 검역 수수료: <a href="https://easylaw.go.kr/CSP/CnpClsMainBtr.laf?ccfNo=3&cciNo=1&cnpClsNo=1&csmSeq=894&menuType=onhunqna&popMenu=ov" target="_blank" rel="noopener">찾기쉬운 생활법령</a>. 항체검사: <a href="/titer/">검역본부 최신 Q&A</a>. 싱가포르: <a href="https://avs.nparks.gov.sg/about-us/our-centres/animal-quarantine-centre/" target="_blank" rel="noopener">AQC 요금</a>. 아시아나 표는 12월 14일 확인 기준이며 12월 17일 통합 후 적용 요금·확약은 대한항공에 확인하세요. 단두종·노선 제한은 <a href="/#flights">항공편 선택</a>에서 확인하세요.</p>';
     try{ gtag('event','cost_calculate',{destination:c.id, pets:k}); }catch(e){}
   }
   fetch('/data.json').then(function(r){ return r.json(); }).then(function(d){

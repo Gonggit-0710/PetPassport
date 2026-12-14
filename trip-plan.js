@@ -10,14 +10,20 @@
   function earliest(country,state,today=new Date()){
     const start=new Date(today);start.setHours(0,0,0,0);
     const blood=state.titer?parse(state.blood):null;
-    if(blood){if(country.id==='jp')return addDays(blood,180);if(['fr','de','gb'].includes(country.id))return addMonths(blood,3);if(country.id==='sg')return addDays(blood,90);if(country.id==='au')return addDays(blood,185);if(country.id==='cn')return addDays(blood,21);}
+    if(blood){if(country.id==='jp')return addDays(blood,180);if(['fr','de'].includes(country.id))return addDays(blood,90);if(country.id==='gb')return addMonths(blood,3);if(country.id==='sg')return addDays(blood,90);if(country.id==='au')return addDays(blood,185);if(country.id==='cn')return blood>start?blood:start;}
     let lead=country.leadDays;if(!state.chip&&lead<30&&country.id==='us')lead=7;
     return addDays(start,lead);
   }
   function project(country,state,today=new Date()){
     const departure=parse(state.dep),first=earliest(country,state,today),base=departure&&departure>=first?departure:first;
     return {departure,earliest:first,base,tooSoon:!!departure&&departure<first,daysLeft:departure?days(departure,today):null,
-      steps:country.timeline.map(step=>({...step,date:addDays(base,step.d)})).sort((a,b)=>a.d-b.d)};
+      steps:country.timeline.map(step=>{
+        let date=addDays(base,step.d);
+        const blood=state.titer?parse(state.blood):null;
+        if(blood&&step.dateField==='blood')date=blood;
+        if(blood&&step.minAfterBlood!=null){const limit=addDays(blood,step.minAfterBlood);if(date<limit)date=limit;}
+        return {...step,date};
+      }).sort((a,b)=>a.date-b.date)};
   }
   window.PTTripPlan={parse,iso,days,earliest,project};
 })();

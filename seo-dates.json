@@ -4,112 +4,112 @@
     "date": "2026-10-14"
   },
   "/domestic/": {
-    "hash": "3a41289fc541c8aa57fbe0b55409c22b1fdf4d311a5e96542781a2f062a016df",
-    "date": "2026-10-13"
+    "hash": "d78a4fb27beadadc8426bcc776ffbe9774e7fb2650f9a2212dfb481a508c1e11",
+    "date": "2026-12-14"
   },
   "/titer/": {
-    "hash": "401216fdcc641aa40abdb959dd4025481e2aa341d0fbadce78f4829c94de35bb",
-    "date": "2026-10-13"
+    "hash": "745f870c75a5aa51634f5d43ee27a5a3077a451f7ea3d7794fc941a5483bbb60",
+    "date": "2026-12-14"
   },
   "/cost/": {
-    "hash": "d610ac6641bef14ce8f61ae95ce5d9754ef6b87a8d3ff1e58ba7b50d0572beb4",
-    "date": "2026-10-13"
+    "hash": "3989f5ea8c6531f5b9154eb06562ff65f3da3a7d10cff1e5623f9649c5342c9f",
+    "date": "2026-12-14"
   },
   "/local/": {
-    "hash": "4a7383621712e623e53dc8b50926e9b0bc1bed3053a55f7f96ba00d651e983d7",
-    "date": "2026-10-13"
+    "hash": "732c2f9259ee909e476fe1d0873ea26ebf4fbca3bbd2c63ff117229e4d2dedd5",
+    "date": "2026-12-14"
   },
   "/changes/": {
-    "hash": "39dd81d9c3d210c0b4e4818e76dbebc66e1ca3f0c715d7f76ef3242d18759030",
-    "date": "2026-11-01"
+    "hash": "4a05d6a2e826e9479cb3726c3196e460ca832e621b898da7cab6ae7b131b7f0e",
+    "date": "2026-12-14"
   },
   "/countries/jp/": {
-    "hash": "f5d6494d22d4302155ee3b7d26f090c83fd6825bdbd68207e0b0efa07538202d",
-    "date": "2026-11-01"
+    "hash": "ca9d57a7110ec4601f202e90b4ed0a7712562a87c239517c02d6264a80dd4ecb",
+    "date": "2026-12-14"
   },
   "/countries/us/": {
-    "hash": "806e052318714d15a61c6930639b1ab74badf7fb28e7cb6baef3f8b3b44f2888",
-    "date": "2026-11-01"
+    "hash": "806bd437a81fb68c285470e57ad0da975748b8cf07c24556e3049c688895cdf9",
+    "date": "2026-12-14"
   },
   "/countries/ca/": {
-    "hash": "c96561c541f751c9415b3ac645363bd57924fb10634c609c7c28878988031d68",
-    "date": "2026-11-01"
+    "hash": "a563c4aa3785d227b2534e7369f4cb5011f7c4eafbac2b6fead63563169ac3ed",
+    "date": "2026-12-14"
   },
   "/countries/fr/": {
-    "hash": "5e1e6c63d5b6cca9db55eaa665f8f2d674dd265ee8a633e7b5e733dccf1fd673",
-    "date": "2026-11-01"
+    "hash": "2bcae51c24f0b2b9bba7470a55f4016ae1eb44259e40de1e9a4380387783bb52",
+    "date": "2026-12-14"
   },
   "/countries/de/": {
-    "hash": "554db0d6d2390b9b005bd0a2ad615bb5a0529f98c76b742b208e3223c9a4ae18",
-    "date": "2026-11-01"
+    "hash": "2de8bb40ad34a807cf6e097bc1821608b20b9f7462484770067bd7152be8a25e",
+    "date": "2026-12-14"
   },
   "/countries/gb/": {
-    "hash": "ebf0385461aea8ac1cb07f48ebc22baa6c53d23d0d1596c86dfa89387ea14e79",
-    "date": "2026-11-01"
+    "hash": "c0e663de04ee4ec9f90fd4f3b9e560e5362ea069056b61edc891a40772580bc4",
+    "date": "2026-12-14"
   },
   "/countries/cn/": {
-    "hash": "be62d60bae8308462fcd3daecd40d7c5bd0d5d341af0164c26bf75c4cf1818df",
-    "date": "2026-10-13"
+    "hash": "2d909da5eca2b3b012efa81c8ff73d9aaf0b4e1f03646cf3bad14c9f76675a94",
+    "date": "2026-12-14"
   },
   "/countries/sg/": {
-    "hash": "f78cd358687b9f32e3f7094c24dd90b4b3c756266b5f7d84cc93c3b5b81c5074",
-    "date": "2026-11-01"
+    "hash": "aba1e4890432f739073e7b618370bb47152f89aa9908be038d25bd0d98ae1de2",
+    "date": "2026-12-14"
   },
   "/countries/au/": {
-    "hash": "0d3684ab9e3b2f65ac5ac3edf91b0471b3fc7314296348d8cf95b1ea0914e611",
-    "date": "2026-11-01"
+    "hash": "b31625fbbda2b9af3098631333ee11d0727a975583860b931e78cf84a2a01101",
+    "date": "2026-12-14"
   },
   "/countries/th/": {
-    "hash": "46fa141b328af5f03868facc030429a9d9fae4f469f35a3569fd9fe03babf2f7",
-    "date": "2026-10-13"
+    "hash": "fbe20fcde1da9f385e63591d2101c7540c46f3609ea51a06b4a7f048ea43c0a1",
+    "date": "2026-12-14"
   },
   "/countries/vn/": {
-    "hash": "34443f3f3f1892f972d733f44e8792e03cc6bf2aeaa1a750b95c9186db8da9dd",
-    "date": "2026-11-01"
+    "hash": "996414113d3b64c7e3845cf02e98eec803fe09459989a0eecd8950ee0be47f75",
+    "date": "2026-12-14"
   },
   "/countries/ph/": {
-    "hash": "6e8aa29962b0cc1528a585c350f4906573d8f18f6a11b424957baae467751eff",
-    "date": "2026-11-01"
+    "hash": "19bbe4e138866779113f4f120ff4528ede07b619972c2b8635c434bce4b0cf7b",
+    "date": "2026-12-14"
   },
   "/airlines/ke/": {
-    "hash": "424fc8e11a5a7a5870d0b90bacbc871d4a5a5a4491d4816fed139ee6f36753e8",
-    "date": "2026-11-01"
+    "hash": "5f526b5da9df6c60e1c5eb8fab5c796c5ef72e69c9907e9ccce0930e758d3be8",
+    "date": "2026-12-14"
   },
   "/airlines/oz/": {
-    "hash": "e01610a5779661480a880302e13fad33317e3d890a9bf32e988582d880cfd8a5",
-    "date": "2026-11-01"
+    "hash": "d1773c9f647cec7fa79aa8a29a420407fbde7f15fd227d2d184b5ed6df1a1ab4",
+    "date": "2026-12-14"
   },
   "/airlines/7c/": {
-    "hash": "25b0940dfb2bf7df0c259702408cd5807a73c4bb363864ff4fbfcf7f2ffbe715",
-    "date": "2026-11-01"
+    "hash": "630e9d7b9ee672c323f9eb20edfd49ea8e3ab7fbcf7d39d3de2786ccb73f4cd2",
+    "date": "2026-12-14"
   },
   "/airlines/tr/": {
-    "hash": "0ede5d05fe1563ec85e12a3d6d32fb4334232089b4253e08c9a10f401e09968e",
-    "date": "2026-11-01"
+    "hash": "468088007e2a2231b21aa71a897838d2514b6c627a1511224dca8bd4eab73c75",
+    "date": "2026-12-14"
   },
   "/airlines/yp/": {
-    "hash": "103909fd18401c4918d845df55ed822c7d40b792f2be760f804f693d32c859e1",
-    "date": "2026-10-13"
+    "hash": "9d8b4fc7d64726bc526922ba3bb63e431ae32383b3025920d9d846a664701183",
+    "date": "2026-12-14"
   },
   "/airlines/lj/": {
-    "hash": "ab70c4f140e1c2fe9db15b41c28b1618ef549aa88ef2a813965a34a098b4113d",
-    "date": "2026-10-13"
+    "hash": "9bcd8d33904d878d65aad14c232adbdc4ccd240fcdec3560b749b282954e7d9a",
+    "date": "2026-12-14"
   },
   "/countries/": {
-    "hash": "9278a4905bcdb543f7e0649e3940563dfbf500f28ef518f379843310d2e2942e",
-    "date": "2026-11-01"
+    "hash": "23d115b9330f7cd9975c7b723c436608d5b1a44e8179572811e0a9ec269ccd7a",
+    "date": "2026-12-14"
   },
   "/airlines/": {
-    "hash": "0b49b9e883518b1fccba99f46077765234bb530c9679b4ee1838072e8ce7c3ea",
-    "date": "2026-11-01"
+    "hash": "a676a4b50b8763a41a6c24ebd19fe4b192085e50b32fc2243e3e4caf162349d1",
+    "date": "2026-12-14"
   },
   "/sos/": {
-    "hash": "d2d12d155b7173ccc1a5f06df80e67a5ec07820820a16cc586c0b9b488f7912d",
-    "date": "2026-11-01"
+    "hash": "f17bb9209b55518a441809b5a7073f4ee33a0d333edf509202837694f28c77f5",
+    "date": "2026-12-14"
   },
   "/mydog/": {
-    "hash": "a96ce78017c5a9299c6761990ed22730790be48951f38860d7698f5862647870",
-    "date": "2026-11-01"
+    "hash": "680c70568895037abb5764cc3dca0f748c4a7c17dd2cfba3915f2ac4fcff6e1a",
+    "date": "2026-12-14"
   },
   "/privacy.html": {
     "hash": "04d51aafc5f9079c30178162f2bba11100375b0c46230d3ffeac5185f25d493f",

@@ -47,6 +47,10 @@ class Document(HTMLParser):
 
 
 class RulePagesTest(unittest.TestCase):
+    def test_regulation_calendar_boundaries(self):
+        subprocess.run(['node', str(ROOT / 'tools/test_regulation_dates.cjs')], cwd=ROOT,
+                       check=True, capture_output=True)
+
     def test_country_faq_is_scoped_and_keeps_its_own_source_date(self):
         data = copy.deepcopy(DATA)
         country = next(c for c in data['countries'] if c['id'] == 'us')
@@ -66,6 +70,8 @@ class RulePagesTest(unittest.TestCase):
     def test_data_updates_change_static_rules_and_verified_date(self):
         data = copy.deepcopy(DATA)
         data['meta']['verified'] = '2026-11-01'
+        data['countries'][0].pop('verified', None)
+        data['airlines'][0].pop('verified', None)
         data['countries'][0]['requirements'][0] = 'Monthly updated requirement <safe>'
         data['countries'][0].update(leadDays=123, difficulty=2, region='mid')
         data['airlines'][0]['cabin']['maxKg'] = 8.5

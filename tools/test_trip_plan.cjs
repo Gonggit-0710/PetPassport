@@ -7,7 +7,7 @@ const plan=scope.window.PTTripPlan,today=new Date(2026,9,12);
 const jp={id:'jp',leadDays:210,timeline:[{d:-45,t:'notice'},{d:0,t:'departure'}]};
 assert.equal(plan.parse('2026-02-30'),null);assert.equal(plan.parse('bad'),null);
 assert.equal(plan.iso(plan.earliest(jp,{titer:true,blood:'2026-01-01'},today)),'2026-06-30');
-assert.equal(plan.iso(plan.earliest({id:'fr',leadDays:122},{titer:true,blood:'2026-01-31'},today)),'2026-04-30');
+assert.equal(plan.iso(plan.earliest({id:'fr',leadDays:122},{titer:true,blood:'2026-01-31'},today)),'2026-05-01');
 assert.equal(plan.project(jp,{dep:'2026-10-12'},today).daysLeft,0);
 assert.equal(plan.project(jp,{dep:'2026-10-11'},today).daysLeft,-1);
 assert.equal(plan.project(jp,{dep:'2026-11-01'},today).tooSoon,true);

@@ -185,6 +185,8 @@ def country_card(data, c, opened=False, suffix=''):
     timeline = '<ol class="timeline">' + ''.join(
         f'<li><b>{"D-day" if t["d"] == 0 else "D" + ("+" if t["d"] > 0 else "") + str(t["d"])}</b><span>{esc(t["t"])}</span></li>'
         for t in c.get('timeline', [])) + '</ol>'
+    if c.get('planNote'):
+        timeline += f'<p class="hint">{esc(c["planNote"])}</p>'
     body += f'<div class="blocks two"><section class="block"><h2 id="timeline{suffix}">준비 타임라인</h2>' + timeline + '</section>'
     body += f'<section class="block"><h2 id="quarantine{suffix}">도착 후 검역</h2><p>{esc(c.get("quarantine"))}</p>'
     if c.get('airlineNote'):
@@ -341,5 +343,5 @@ def pages(data):
                     heading='My Dog', desc='반려견 다국어 진료용 카드를 만들고 PNG 이미지·인쇄·PDF로 보관하세요. 국가별 입국 준비 체크리스트, 반려견 정보와 검역 서류 관리, 자동 저장과 백업을 지원합니다.',
                     lead='우리 강아지 정보와 여행 기록을 한곳에', group='My Dog',
                     body=lambda: mycard, verified=verified(data),
-                    extra='<script src="/trip-plan.js?v=1"></script><script src="/features.js?v=17"></script><script src="/wallet-config.js?v=1"></script><script src="/medical-card.js?v=6"></script><script src="/mycard.js?v=4"></script>'))
+                    extra='<script src="/trip-plan.js?v=2"></script><script src="/features.js?v=18"></script><script src="/wallet-config.js?v=1"></script><script src="/medical-card.js?v=6"></script><script src="/mycard.js?v=4"></script>'))
     return out

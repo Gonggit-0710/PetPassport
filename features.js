@@ -260,6 +260,7 @@ function renderTripSummary(country,plan,done){
   const badge=left===null?'출국일을 입력해 주세요':left>0?'D-'+left:left===0?'오늘 출국':'출국일이 지났어요';
   el.innerHTML=`<div class="my-trip-heading"><b>${PT.esc(country.name)}</b><strong class="flag ${left!==null&&left<0?'warn':'ok'}">${PT.esc(badge)}</strong></div><label class="hint" for="myTripProgress">준비 체크 진행률</label><progress id="myTripProgress" max="${country.requirements.length}" value="${done.length}">${done.length}/${country.requirements.length}</progress>
     <p class="hint">체크 완료는 날짜 요건 충족이나 입국 허가를 의미하지 않습니다.</p>
+    ${country.planNote?`<p class="callout"><strong>일정 적용 기준</strong>${PT.esc(country.planNote)}</p>`:''}
     ${result.tooSoon&&left>=0?`<p class="callout bad"><strong>희망 출국일보다 준비 기간이 짧아요</strong>계산기 기준 가장 빠른 날: ${PT.esc(fmtDot(PTTripPlan.iso(result.earliest)))}. 날짜 요건을 전체 일정에서 확인하세요.</p>`:''}
     <div class="my-trip-next"><b>다음 할 일</b><p>${PT.esc(nextIndex<0?'모든 준비사항을 체크했어요. 원본 서류와 날짜 요건을 다시 확인하세요.':country.requirements[nextIndex])}</p>
     ${nextStep?`<p class="hint"><span>가장 가까운 준비 일정</span> · ${PT.esc(fmtDot(PTTripPlan.iso(nextStep.date)))}<br>${PT.esc(nextStep.t)}</p>`:''}</div>

@@ -62,7 +62,7 @@
 <header class="topbar">
   <div class="topbar-row">
     <a class="logo" href="/" aria-label="PawTrip 홈"><picture><source srcset="/media/logo-dark.svg" media="(prefers-color-scheme: dark)"><img src="/media/logo-light.svg" alt="PawTrip" style="height:34px;width:auto"></picture></a>
-    <span class="topbar-right"><span class="meta">확인일 <b>2026-10-08</b></span><a class="sos-btn my-card-button" href="/mydog/" aria-label="My Dog 열기">My Dog</a></span>
+    <span class="topbar-right"><span class="meta">확인일 <b>2026-12-14</b></span><a class="sos-btn my-card-button" href="/mydog/" aria-label="My Dog 열기">My Dog</a></span>
   </div>
   <nav class="tabs groups" id="navGroups" aria-label="메뉴 묶음"></nav>
   <nav class="tabs" id="navSub" aria-label="메뉴"></nav>
@@ -72,12 +72,12 @@
     <a class="logo" href="/"><picture><source srcset="/media/logo-dark.svg" media="(prefers-color-scheme: dark)"><img src="/media/logo-light.svg" alt="PawTrip" style="height:38px;width:auto"></picture></a>
     <a class="sos-rail my-card-primary" href="/mydog/"><span class="sos-btn" aria-hidden="true">My</span><span><b>My Dog</b>우리 강아지 정보와 여행 기록을 한곳에</span></a>
     <nav aria-label="메뉴" id="navRail"><p class="rail-g">준비하기</p><ol><li><a class="rl" href="/#flights"><span class="dot"></span>항공편 선택</a></li><li><a class="rl" href="/#plan"><span class="dot"></span>일정 계산</a></li><li><a class="rl" href="/#prep"><span class="dot"></span>준비 루틴</a></li><li><a class="rl" href="/titer/"><span class="dot"></span>항체가 검사</a></li><li><a class="rl" href="/cost/"><span class="dot"></span>비용 계산</a></li></ol><p class="rail-g">규정</p><ol><li><a class="rl" href="/countries/"><span class="dot"></span>국가별 규정</a></li><li><a class="rl" href="/airlines/"><span class="dot"></span>항공사 비교</a></li><li><a class="rl" href="/domestic/"><span class="dot"></span>국내 이동</a></li><li><a class="rl" href="/local/"><span class="dot"></span>현지 이동</a></li><li><a class="rl" href="/#return"><span class="dot"></span>귀국 검역</a></li></ol><a class="pawlog-nav" href="/pawlog/"><b>PawLog<img class="pawlog-paw" src="/media/paw-coral.svg" alt="" aria-hidden="true" width="22" height="22"></b><span class="pawlog-description">공이와 함께, 여행도 일상도.</span></a></nav>
-    <div class="meta"><strong>대한민국 출발 기준</strong>이 페이지 확인일 2026-10-08<br>출발 전 공식 출처에서 다시 확인하세요.<p class="rail-x"><a href="/#about" data-tab="about">기준과 출처</a> · <a href="/changes/" data-tab="changes">변경 이력</a></p></div>
+    <div class="meta"><strong>대한민국 출발 기준</strong>이 페이지 확인일 2026-12-14<br>출발 전 공식 출처에서 다시 확인하세요.<p class="rail-x"><a href="/#about" data-tab="about">기준과 출처</a> · <a href="/changes/" data-tab="changes">변경 이력</a></p></div>
   </aside>
   <div class="content">
     <main id="main" class="doc " tabindex="-1">
       <nav class="seo-breadcrumb" aria-label="현재 위치"><a href="/">PawTrip</a> <span aria-hidden="true">›</span> <span aria-current="page">반려견 해외여행 비용 계산</span></nav>
-      <header class="page-head"><span class="num">준비하기 · 비용 계산</span><h1 style="font-size:var(--t-h2);font-weight:800;letter-spacing:-.03em;line-height:1.3;margin:8px 0 10px">반려견 해외여행 비용 계산</h1><p>공식 요금이 있는 항목은 자동으로, 병원마다 다른 비용은 직접 넣어 합계를 냅니다.</p><p class="updated">공식 출처 확인일 2026-10-08</p></header>
+      <header class="page-head"><span class="num">준비하기 · 비용 계산</span><h1 style="font-size:var(--t-h2);font-weight:800;letter-spacing:-.03em;line-height:1.3;margin:8px 0 10px">반려견 해외여행 비용 계산</h1><p>공식 요금이 있는 항목은 자동으로, 병원마다 다른 비용은 직접 넣어 합계를 냅니다.</p><p class="updated">공식 출처 확인일 2026-12-14</p></header>
 
       <div class="callout info"><strong>계산 기준</strong>공식 요금표가 있는 항목만 자동으로 더합니다. 동물병원 비용처럼 병원마다 다른 항목은 직접 넣어 주세요. 항공 요금은 <b>한국 출발 편도</b> 기준이며, 귀국편 요금과 목적지 정부의 귀국 증명서 비용은 출발국 요금표가 달라 포함하지 않았습니다.</div>
       <div class="plan-grid" style="margin-top:20px">
@@ -148,9 +148,11 @@ document.addEventListener('click',function(e){var a=e.target.closest('a.link[tar
     else if(best) lines.push(['항공 운송 (가장 저렴한 '+esc(best.name)+' '+esc(best.how)+')', best.fee*k, '편도 · '+k+'마리']);
     else lines.push(['항공 운송', null, '이 무게·조건으로 요금표가 있는 국적 항공사가 없습니다']);
     lines.push(['출국 검역증명서 수수료', FEE_EXPORT*k, '개·고양이 신청건당 1만 원, 마리마다 신청한다고 가정']);
-    if(TITER.indexOf(c.id) >= 0 && $('cTiter').checked) lines.push(['광견병 항체가 검사 (검역본부)', FEE_TITER*k, '정부 발표 예상 금액, 실제 청구액은 신청 시스템 확인']);
+    if(TITER.indexOf(c.id) >= 0 && $('cTiter').checked) lines.push(['광견병 항체가 검사 (검역본부)', FEE_TITER*k, '두당 110,000원, 채혈·검체 발송 별도. 목적지 인정 기관 확인']);
     if(c.id === 'th') foreign.push('태국 도착 시 승인서·수입허가서 1마리당 500바트 × '+k);
-    if(c.id === 'sg' || c.id === 'au') foreign.push(esc(c.name)+' 도착 후 격리 시설 비용 별도 (공식 요금 확인 후 추가 예정)');
+    if(c.id === 'sg') foreign.push('싱가포르 AQC: 1마리 1일 선풍기실 S$36·냉방실 S$44, 최소 30일. 운송 S$75 별도 (2026-12-01 시행). 면허·검사·진료 등 추가 비용 별도');
+    if(c.id === 'au') foreign.push('호주 수입허가·격리 시설·화물 운송 비용 별도. DAFF 허가와 공식 견적으로 확인');
+    if(c.id === 'ph') foreign.push('필리핀: 2027-01-01 이후 SPSIC 신청은 RNATT·Form 1 추가 비용 필요. 검역본부 항체검사 두당 110,000원(채혈·발송 별도)은 위 합계에 포함하지 않음. 2026년 승인 허가 경과 규정 확인');
     var vet = ['vChip','vVac','vCert','vBlood'].reduce(function(s,id){ return s + (parseInt($(id).value,10)||0); }, 0);
     if(vet) lines.push(['동물병원 비용 (직접 입력)', vet, '']);
     var total = lines.reduce(function(s,l){ return s + (l[1]||0); }, 0);
@@ -158,7 +160,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a.link[tar
       + '<table class="fees" style="margin-top:12px"><tbody>' + lines.map(function(l){ return '<tr><th>'+l[0]+(l[2]?'<br><span class="hint">'+l[2]+'</span>':'')+'</th><td>'+(l[1]!=null?won(l[1]):'—')+'</td></tr>'; }).join('') + '</tbody></table>'
       + (foreign.length ? '<h3 class="sec-h">원화로 더하지 않은 비용</h3><ul class="dots">'+foreign.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>' : '')
       + (opts.filter(function(o){return o!==best;}).length ? '<h3 class="sec-h">다른 항공사</h3><ul class="dots">'+opts.filter(function(o){return o!==best;}).map(function(o){ return '<li>'+esc(o.name)+' '+esc(o.how)+(o.fee!=null?' · '+won(o.fee*k):'')+'</li>'; }).join('')+'</ul>' : '')
-      + '<p class="hint" style="margin-top:12px">항공 요금: 각 항공사 공식 요금표 (확인일 '+esc(D.meta.verified)+'), 검역 수수료: 가축전염병 예방법 시행규칙 별표 19 (찾기쉬운 생활법령, 2026-09-15 기준). 단두종·노선 제한은 <a href="/#flights">항공편 선택</a>에서 자세히 확인하세요.</p>';
+      + '<p class="hint" style="margin-top:12px">항공 요금: 각 항공사 공식 요금표 (확인일 '+esc(D.meta.verified)+'), 출국 검역 수수료: <a href="https://easylaw.go.kr/CSP/CnpClsMainBtr.laf?ccfNo=3&cciNo=1&cnpClsNo=1&csmSeq=894&menuType=onhunqna&popMenu=ov" target="_blank" rel="noopener">찾기쉬운 생활법령</a>. 항체검사: <a href="/titer/">검역본부 최신 Q&A</a>. 싱가포르: <a href="https://avs.nparks.gov.sg/about-us/our-centres/animal-quarantine-centre/" target="_blank" rel="noopener">AQC 요금</a>. 아시아나 표는 12월 14일 확인 기준이며 12월 17일 통합 후 적용 요금·확약은 대한항공에 확인하세요. 단두종·노선 제한은 <a href="/#flights">항공편 선택</a>에서 확인하세요.</p>';
     try{ gtag('event','cost_calculate',{destination:c.id, pets:k}); }catch(e){}
   }
   fetch('/data.json').then(function(r){ return r.json(); }).then(function(d){
