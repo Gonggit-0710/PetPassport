@@ -14,6 +14,7 @@ def verified(data, item=None):
 
 def validate(data):
     datetime.date.fromisoformat(data['meta']['verified'])
+    airlines = {a['id']: a for a in data['airlines']}
     for kind in ('countries', 'airlines'):
         seen = set()
         for item in data[kind]:
@@ -44,6 +45,12 @@ def validate(data):
                 if item.get('region') not in ('short', 'mid', 'long'):
                     raise ValueError(f'Invalid region: {key}')
             else:
+                merger = item.get('merger')
+                if merger:
+                    date = merger['effectiveDate']
+                    successor = airlines.get(merger['successorId'])
+                    if datetime.date.fromisoformat(date).isoformat() != date or not successor or successor.get('merger') or not item.get('banner'):
+                        raise ValueError(f'Invalid airline merger: {key}')
                 for section in ('cabin', 'checked'):
                     limit = item.get(section, {}).get('maxKg')
                     if limit is not None and (not isinstance(limit, (int, float)) or limit <= 0):
@@ -237,8 +244,22 @@ def transport(section, allowed=None):
 
 def airline_page(data, a):
     key, name = a['id'], a['name']
+    merger = a.get('merger')
+    title = f'{name} 강아지 기내 동반·위탁 규정과 요금'
+    description = f'{name}의 반려견 기내·위탁 무게, 케이지 크기, 요금, 신청 기한과 연락처를 공식 출처 기준으로 안내합니다.'
+    lead = '몸무게는 반려견과 케이지를 합한 무게입니다. 실제 노선·기종·잔여 운송 가능 수는 예약 전에 확인하세요.'
     body = link('/airlines/', '← 항공사 비교 목록', 'back')
-    if a.get('banner'):
+    if merger:
+        successor = next(x for x in data['airlines'] if x['id'] == merger['successorId'])
+        title = f'{name} 반려동물 동반 · {successor["name"]} 전환 안내'
+        description = a['banner']
+        lead = '통합 전 예약 기록을 확인하거나 변경된 편명의 반려동물 운송 조건을 다시 확인하세요.'
+        body += f'<div class="callout info"><strong>{esc(successor["name"])} 운항 전환</strong>{esc(a["banner"])}</div>'
+        body += '<div class="links">' + link(f'/airlines/{successor["id"]}/', f'{successor["name"]} 반려동물 운송 기준') + '</div>'
+        if a.get('source2'):
+            body += sources_html([a['source2']])
+        body += '<details class="panel"><summary>통합 전 아시아나 운송 규정·요금 보기</summary><p class="note">아래는 통합 전 이용 기록을 확인하기 위한 자료입니다.</p>'
+    elif a.get('banner'):
         body += f'<div class="callout info"><strong>참고</strong>{esc(a["banner"])}</div>'
     if a.get('status') != 'verified':
         body += '<p class="note">일부 항목은 확인 대기 중입니다. 예약 전 공식 안내를 확인하세요.</p>'
@@ -273,12 +294,11 @@ def airline_page(data, a):
         if contact.get('hours'):
             body += f'<br>{esc(contact["hours"])}'
         body += '</dd>'
-    body += '</dl><h2 id="sources">공식 출처</h2>' + sources_html([a.get('source'), a.get('source2')])
+    body += '</dl><h2 id="sources">공식 출처</h2>' + sources_html([a.get('source')] if merger else [a.get('source'), a.get('source2')])
+    if merger:
+        body += '</details>'
     body += '<div class="links">' + link('/#flights', '우리 개 조건으로 항공편 찾기') + link('/countries/', '목적지 입국 규정') + link('/sos/', '다국어 진료용 카드 준비') + '</div>'
-    result = page(f'airlines/{key}', 'airlines', f'{name} 강아지 기내 동반·위탁 규정과 요금',
-                f'{name}의 반려견 기내·위탁 무게, 케이지 크기, 요금, 신청 기한과 연락처를 공식 출처 기준으로 안내합니다.',
-                '몸무게는 반려견과 케이지를 합한 무게입니다. 실제 노선·기종·잔여 운송 가능 수는 예약 전에 확인하세요.',
-                body, verified(data, a))
+    result = page(f'airlines/{key}', 'airlines', title, description, lead, body, verified(data, a))
     result['heading'] = name
     return result
 
@@ -305,6 +325,9 @@ def pages(data):
                     '목적지별 상세 페이지에서 입국 요건과 준비 타임라인, 출처를 확인하세요.', countries, verified(data), extra=COUNTRY_FILTER_JS))
     airlines = '<h2 id="list">항공사별 반려동물 규정</h2><div class="air-grid">'
     for a in data['airlines']:
+        if a.get('merger'):
+            airlines += f'<section class="panel"><h3>{link("/airlines/" + a["id"] + "/", a["name"] + " 운항 전환 안내")}</h3><p>{esc(a["banner"])}</p></section>'
+            continue
         cabin = a.get('cabin', {}).get('maxKg')
         checked = a.get('checked', {})
         checked_text = f'케이지 포함 {checked["maxKg"]}kg 이하' if checked.get('allowed') is True and checked.get('maxKg') else '운송 안 함' if checked.get('allowed') is False else '확인 필요'
@@ -343,5 +366,5 @@ def pages(data):
                     heading='My Dog', desc='반려견 다국어 진료용 카드를 만들고 PNG 이미지·인쇄·PDF로 보관하세요. 국가별 입국 준비 체크리스트, 반려견 정보와 검역 서류 관리, 자동 저장과 백업을 지원합니다.',
                     lead='우리 강아지 정보와 여행 기록을 한곳에', group='My Dog',
                     body=lambda: mycard, verified=verified(data),
-                    extra='<script src="/trip-plan.js?v=2"></script><script src="/features.js?v=18"></script><script src="/wallet-config.js?v=1"></script><script src="/medical-card.js?v=6"></script><script src="/mycard.js?v=4"></script>'))
+                    extra='<script src="/trip-plan.js?v=3"></script><script src="/features.js?v=19"></script><script src="/wallet-config.js?v=1"></script><script src="/medical-card.js?v=6"></script><script src="/mycard.js?v=4"></script>'))
     return out

@@ -1,27 +1,27 @@
 {
   "/": {
-    "hash": "a08286e846608eea38e91e2c7da65275acc10dfcae744186ef85be4253414fc5",
-    "date": "2026-10-14"
+    "hash": "5065f762bd35e2dd903caa6403b9c84dc7156c72425da785a019cc8ba17f0557",
+    "date": "2026-12-16"
   },
   "/domestic/": {
-    "hash": "d78a4fb27beadadc8426bcc776ffbe9774e7fb2650f9a2212dfb481a508c1e11",
-    "date": "2026-12-14"
+    "hash": "25e0a8dbf358c50a65d617eb31051b223bfa1c010d949133bee275cf7ec8b3c5",
+    "date": "2026-12-16"
   },
   "/titer/": {
     "hash": "745f870c75a5aa51634f5d43ee27a5a3077a451f7ea3d7794fc941a5483bbb60",
     "date": "2026-12-14"
   },
   "/cost/": {
-    "hash": "3989f5ea8c6531f5b9154eb06562ff65f3da3a7d10cff1e5623f9649c5342c9f",
-    "date": "2026-12-14"
+    "hash": "d996f5f824a8321a4165c71cc0d60aba88b43fa506dd73f5aa8fb9e28febbd99",
+    "date": "2026-12-16"
   },
   "/local/": {
     "hash": "732c2f9259ee909e476fe1d0873ea26ebf4fbca3bbd2c63ff117229e4d2dedd5",
     "date": "2026-12-14"
   },
   "/changes/": {
-    "hash": "4a05d6a2e826e9479cb3726c3196e460ca832e621b898da7cab6ae7b131b7f0e",
-    "date": "2026-12-14"
+    "hash": "4ca91cae264e9bf38e1c6a33ab707a85b248db840683d889834de5fe4449b8d0",
+    "date": "2026-12-16"
   },
   "/countries/jp/": {
     "hash": "ca9d57a7110ec4601f202e90b4ed0a7712562a87c239517c02d6264a80dd4ecb",
@@ -72,12 +72,12 @@
     "date": "2026-12-14"
   },
   "/airlines/ke/": {
-    "hash": "5f526b5da9df6c60e1c5eb8fab5c796c5ef72e69c9907e9ccce0930e758d3be8",
-    "date": "2026-12-14"
+    "hash": "cb80c7dc7eaba7cef8f8bd5a634945b52554c1424031f771e7aedd16e94c7571",
+    "date": "2026-12-16"
   },
   "/airlines/oz/": {
-    "hash": "d1773c9f647cec7fa79aa8a29a420407fbde7f15fd227d2d184b5ed6df1a1ab4",
-    "date": "2026-12-14"
+    "hash": "046c180f62d8a8fccf038cecfc2e7bccf7157d1c6e9be464a1cade9e1d953716",
+    "date": "2026-12-16"
   },
   "/airlines/7c/": {
     "hash": "630e9d7b9ee672c323f9eb20edfd49ea8e3ab7fbcf7d39d3de2786ccb73f4cd2",
@@ -100,8 +100,8 @@
     "date": "2026-12-14"
   },
   "/airlines/": {
-    "hash": "a676a4b50b8763a41a6c24ebd19fe4b192085e50b32fc2243e3e4caf162349d1",
-    "date": "2026-12-14"
+    "hash": "27ed8e140bb3d491779b6216ce54e9cecc223953babf0cb491ca91fdef1e2ea2",
+    "date": "2026-12-16"
   },
   "/sos/": {
     "hash": "f17bb9209b55518a441809b5a7073f4ee33a0d333edf509202837694f28c77f5",

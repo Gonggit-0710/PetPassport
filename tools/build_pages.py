@@ -132,11 +132,6 @@ D_AIR = [
    '32kg 이하 30,000원 · 33~45kg 60,000원 (편도)', '출발 24시간 전까지 사전 신청, 승인 후 결제',
    ['1인당 기내 1마리 + 위탁 2마리 (총 3마리)', '단두종(교배종 포함)은 위탁 불가', '국내선 필요 서류 없음'],
    [('https://www.koreanair.com/contents/plan-your-travel/special-assistance/travel-with-pets/guide','대한항공 반려동물 동반 안내')]),
-  ('아시아나항공', '케이지 포함 7kg 이하', '32×45×21cm 이내 (소프트 높이 26cm, 눌러서 21cm)',
-   '가능 · 케이지 포함 45kg 이하 (세 변 합 285cm·높이 84cm)',
-   '32kg 이하 30,000원 · 32kg 초과~45kg 60,000원 (2022-05-01 발권분)', '출발 24시간 전(영업일 기준)까지 예약센터 1588-8000 확약',
-   ['성인 1인당 기내 1마리·위탁 2마리, 생후 16주 이상', '2026-12-17 통합 예정. 변경 편명과 반려동물 확약, 통합 후 적용 요금·조건을 대한항공에 확인', '단두종 위탁 중단 (2019-07-01부)'],
-   [('https://flyasiana.com/C/KR/KO/contents/traveling-with-pets','아시아나항공 반려동물 동반')]),
   ('제주항공', '케이지 포함 9kg 이하', '세 변 합 100cm 이하, 가로 37cm·높이 23cm 이하 (소프트 높이 28cm)',
    '불가 (기내만)', '25,000원 (1인 1마리, 구간당)', '고객센터 1599-1500 또는 홈페이지·앱',
    ['성인 1명당 1마리, 항공기당 최대 6마리'],
@@ -156,7 +151,7 @@ D_AIR = [
    ['1인당 1마리, 창가 좌석 배정'],
    [('https://m.airbusan.com/mc/common/service/customer/animal','에어부산 반려동물 동반 손님')]),
 ]
-AIR_ID = {'대한항공':'ke','아시아나항공':'oz','제주항공':'7c','진에어':'lj','트리니티항공 (구 티웨이)':'tr','에어부산':'bx'}
+AIR_ID = {'대한항공':'ke','제주항공':'7c','진에어':'lj','트리니티항공 (구 티웨이)':'tr','에어부산':'bx'}
 D_PENDING = ['이스타항공', '에어로케이', '파라타항공', '에어서울']
 
 def domestic_body():
@@ -165,9 +160,10 @@ def domestic_body():
         <ul class="dots" style="margin-top:10px">{''.join(f'<li>{html.escape(x)}</li>' for x in nt)}</ul><div class="links" style="margin-top:10px">{''.join(ext(u,t) for u,t in src)}</div></section>''' for n,c,cs,ck,fee,ap,nt,src in D_AIR)
     return f'''
       <nav class="toc" aria-label="이 페이지 목차"><a class="link" href="#air">국내선 항공</a><a class="link" href="#rail">KTX·SRT</a><a class="link" href="#etc">버스·여객선</a></nav>
-      <div class="callout info"><strong>먼저 알아둘 것</strong>국내선은 대부분 <b>케이지 포함 7~9kg</b>까지만 기내에 함께 탈 수 있고, 확인한 6개 항공사 중 위탁(화물칸)을 받는 곳은 대한항공·아시아나·진에어(B777 운항편)·에어부산입니다. 편명별 운송 가능 여부를 미리 확인하세요. 일부 항공사는 현장 신청도 받지만 마리 수 제한 때문에 탑승을 보장하지 않습니다.</div>
+      <div class="callout info"><strong>먼저 알아둘 것</strong>국내선은 대부분 <b>케이지 포함 7~9kg</b>까지만 기내에 함께 탈 수 있고, 위탁(화물칸)을 받는 곳에는 대한항공·진에어(B777 운항편)·에어부산이 있습니다. 편명별 운송 가능 여부를 미리 확인하세요. 일부 항공사는 현장 신청도 받지만 마리 수 제한 때문에 탑승을 보장하지 않습니다.</div>
       <h2 id="air">국내선 항공사 (김포·제주 등)</h2>
       <div class="air-grid">{rows}</div>
+      <section class="panel air" id="air-oz"><h3>아시아나항공 운항 전환</h3><p>2026년 12월 17일 출발편부터 기존 아시아나 운항편은 대한항공(KE) 편명으로 바뀝니다. 기존 예약의 변경 편명과 반려동물 운송 승인·요금을 대한항공 또는 예매처에 확인하세요.</p><div class="links"><a class="link" href="#air-ke">대한항공 국내선 운송 기준</a><a class="link" href="/airlines/oz/">아시아나 통합 전 기록과 전환 안내</a></div></section>
       <p class="hint">요금은 각 항공사 공식 페이지 기준 반려동물 운송 요금이며 항공권·수하물 요금과 별개입니다. 무게는 모두 케이지를 포함한 총무게입니다.</p>
       <div class="callout"><strong>확인 대기</strong>{"·".join(D_PENDING)}은 규격·운항편·최신 요금 전체의 대조를 마치지 않아 수치를 싣지 않았습니다. 예약 전 각 항공사에 확인하세요.</div>
 
@@ -262,6 +258,8 @@ def local_body():
 
 # ------------------------------------------------------------------ 변경 이력
 CHANGES = [
+  ('2026-12-17', ['대한항공·아시아나 운항 통합 반영. 기존 아시아나 상세 주소를 유지하고 변경 편명과 운송 승인 확인 방법 안내',
+                  '통합 이후 출발편과 날짜를 입력하지 않은 견적에서 구 아시아나를 제외하고, 인천공항 T2 체크인 카운터 변경 안내 추가']),
   ('2026-12-14', ['12월 누락 점검 보완: 12개국·국제선 6개 항공사, 국내선 6곳·철도·현지 이동·귀국 검역 공식 안내 재대조',
                   '싱가포르: 12월 1일 시행 AQC 숙박료 S$36/44, 이동료 S$75, 검사 예약 5영업일·하드 케이지 안내',
                   'EU: 채혈부터 증명서 발급까지 최소 90일 기준과 일정 계산 정정. 11월부터 검역본부 서울에서도 EU행 항체검사 가능',
@@ -296,9 +294,11 @@ def changes_body():
 def cost_body():
     return '''
       <div class="callout info"><strong>계산 기준</strong>공식 요금표가 있는 항목만 자동으로 더합니다. 동물병원 비용처럼 병원마다 다른 항목은 직접 넣어 주세요. 항공 요금은 <b>한국 출발 편도</b> 기준이며, 귀국편 요금과 목적지 정부의 귀국 증명서 비용은 출발국 요금표가 달라 포함하지 않았습니다.</div>
+      <p class="hint">2026년 12월 17일 이후 출발편과 출발일을 비워 둔 견적에는 구 아시아나 요금이 포함되지 않습니다. <a href="/airlines/oz/">대한항공 전환과 기존 예약 안내</a></p>
       <div class="plan-grid" style="margin-top:20px">
         <form class="panel form" id="cform" autocomplete="off">
           <div class="field"><label for="cDest">목적지</label><select id="cDest"></select></div>
+          <div class="field"><label for="cDep">출발일 (선택)</label><input type="date" id="cDep"></div>
           <div class="field"><label for="cWt">반려견 + 케이지 무게 (kg)</label><input type="number" id="cWt" min="0.5" max="45" step="0.1" value="6" inputmode="decimal"></div>
           <div class="field"><label for="cN">마리 수</label><input type="number" id="cN" min="1" max="3" step="1" value="1" inputmode="numeric"></div>
           <label class="check"><input type="checkbox" id="cBrachy"><span>단두종 또는 단두종 교배종</span></label>
@@ -314,7 +314,7 @@ def cost_body():
         <section class="panel" id="cOut" aria-live="polite"><p class="hint">요금표를 불러오는 중…</p></section>
       </div>'''
 
-COST_JS = r'''<script>
+COST_JS = r'''<script src="/trip-plan.js?v=3"></script><script>
 (function(){
   var won = function(n){ return n.toLocaleString('ko-KR') + '원'; };
   var esc = function(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); };
@@ -339,7 +339,8 @@ COST_JS = r'''<script>
   function calc(){
     var c = D.countries.filter(function(x){ return x.id === $('cDest').value; })[0]; if(!c) return;
     var w = parseFloat($('cWt').value)||0, k = Math.max(1, Math.min(3, parseInt($('cN').value,10)||1)), brachy = $('cBrachy').checked;
-    var opts = D.airlines.map(function(a){ return airOption(a, c, w, brachy); }).filter(Boolean).sort(function(x,y){ return (x.fee==null?1e12:x.fee) - (y.fee==null?1e12:y.fee); });
+    var departure = $('cDep').value;
+    var opts = D.airlines.filter(function(a){ return window.PTTripPlan.airlineAvailable(a, departure); }).map(function(a){ return airOption(a, c, w, brachy); }).filter(Boolean).sort(function(x,y){ return (x.fee==null?1e12:x.fee) - (y.fee==null?1e12:y.fee); });
     var lines = [], foreign = [];
     var best = opts.filter(function(o){ return o.fee != null; })[0];
     if(CARGO.indexOf(c.id) >= 0) lines.push(['항공 운송', null, esc(c.name)+'은(는) 화물 운송만 가능해 운송대행사 견적이 필요합니다']);
@@ -372,7 +373,7 @@ COST_JS = r'''<script>
 PAGES = [
   dict(slug='domestic', tab='domestic', group='규정 · 국내 이동', title='반려견과 국내 이동: 제주 국내선·KTX·SRT',
        desc='김포-제주 등 국내선 항공사별 반려동물 기내·위탁 무게, 케이지 크기, 요금과 KTX·SRT 반려견 동반 기준을 공식 출처로 정리했습니다.',
-       lead='국내선 항공사 6곳과 SRT·코레일의 반려동물 동반 기준을 공식 페이지와 운송약관 기준으로 정리했습니다.', body=domestic_body),
+       lead='국내선 항공사와 SRT·코레일의 반려동물 동반 기준을 공식 페이지와 운송약관 기준으로 정리했습니다.', body=domestic_body),
   dict(slug='titer', tab='titer', group='준비하기 · 항체가 검사', title='광견병 항체가 검사: 국내 검사 방법과 기간',
        desc='일본·EU·영국행에 필요한 광견병 항체가 검사를 국내에서 받는 방법, 처리 기간(15일), 일본 지정 검사기관(농림축산검역본부)을 정리했습니다.',
        lead='해외 입국 일정을 결정하는 항체가 검사를 언제, 어디서, 어떻게 받는지 정리했습니다.', body=titer_body),

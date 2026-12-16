@@ -863,11 +863,16 @@
       "notes": [
         "영국·호주·뉴질랜드·홍콩은 기내·위탁 반입 불가 (화물만)",
         "단두종(교배종 포함)은 위탁 불가, 기내 조건 충족 시에만 가능",
-        "위탁 케이지 높이는 반려동물이 서 있을 때 머리·귀보다 최소 5cm 높게 준비. B737·A321 국내선은 6~9월 위탁 제한"
+        "위탁 케이지 높이는 반려동물이 서 있을 때 머리·귀보다 최소 5cm 높게 준비. B737·A321 국내선은 6~9월 위탁 제한",
+        "2026년 12월 17일부터 인천공항 제2여객터미널 체크인 카운터가 노선과 좌석 등급에 따라 나뉩니다. 출발편의 카운터는 예약 안내나 공항 전광판에서 확인하세요."
       ],
       "source": {
         "title": "대한항공 반려동물 동반 안내",
         "url": "https://www.koreanair.com/contents/plan-your-travel/special-assistance/travel-with-pets/guide"
+      },
+      "source2": {
+        "title": "인천국제공항공사: 통합 대한항공 T2 체크인 안내",
+        "url": "https://www.airport.kr/co_ko/664/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGY29fa28lMkY4NCUyRjEzOTc0NiUyRmFydGNsVmlldy5kbyUzRg%3D%3D"
       },
       "contact": [
         {
@@ -896,7 +901,8 @@
       "name": "아시아나항공",
       "type": "대형",
       "status": "verified",
-      "banner": "2026년 12월 17일 대한항공 통합 예정. 기존 예약의 변경 편명·반려동물 확약을 확인하세요. 아래는 12월 14일 확인한 아시아나 규정이며 통합 이후 요금·조건은 대한항공에 다시 확인해야 합니다.",
+      "merger": {"effectiveDate": "2026-12-17", "successorId": "ke"},
+      "banner": "2026년 12월 17일 출발편부터 기존 아시아나 운항편은 대한항공(KE) 편명으로 바뀌며 대한항공이 운항합니다. 기존 예약은 변경 편명과 반려동물 운송 방식·승인 상태·적용 요금을 대한항공 또는 예매처에 확인하세요.",
       "cabin": {
         "maxKg": 7,
         "size": "32×45×21cm (소프트는 높이 26cm, 눌러서 21cm)",
@@ -938,7 +944,7 @@
         "mid": "210,000원 (그 외 아시아, 괌·사이판)",
         "long": "290,000원 (미주·유럽·대양주)",
         "heavy": "33~45kg: 290,000 / 440,000 / 590,000원",
-        "basis": "2022-05-01 발권분 요금표"
+        "basis": "통합 전 아시아나 요금표 (2022-05-01 발권분 기준)"
       },
       "booking": "국제선 출발 48시간 전(영업일)까지 확약",
       "notes": [
@@ -946,7 +952,7 @@
         "에어부산 공동운항편은 위탁 불가"
       ],
       "source": {
-        "title": "아시아나항공 반려동물 동반",
+        "title": "통합 전 아시아나항공 반려동물 동반 안내 (이전 주소)",
         "url": "https://flyasiana.com/C/KR/KO/contents/traveling-with-pets"
       },
       "contact": [
@@ -972,8 +978,8 @@
       },
       "verified": "2026-12-14",
       "source2": {
-        "title": "대한항공: 통합 예약 정보 이관·편명 변경 공식 발표",
-        "url": "https://news.koreanair.com/대한항공-통합-항공사-출범-준비-본격화-아시아나항/"
+        "title": "대한항공: 통합 예약정보 이관·편명 변경 안내",
+        "url": "https://www.koreanair.com/contents/footer/customer-support/notice/2026/2609-rservation-information?hl=ko"
       }
     },
     {

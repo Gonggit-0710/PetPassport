@@ -27,6 +27,7 @@ class InitialHomeTests(unittest.TestCase):
         main = re.search(r'<main id="app".*?</main>', source, re.S)[0]
         self.assertIn('id="fform"', main)
         self.assertIn('id="fdest"', main)
+        self.assertIn('type="date" id="fdep" value=""', main)
         self.assertNotIn('<script>', main)
         self.assertIn('&lt;/script&gt;', main)
 

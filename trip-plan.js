@@ -25,5 +25,8 @@
         return {...step,date};
       }).sort((a,b)=>a.date-b.date)};
   }
-  window.PTTripPlan={parse,iso,days,earliest,project};
+  function airlineAvailable(airline, departure){
+    return !airline.merger || (parse(departure) !== null && departure < airline.merger.effectiveDate);
+  }
+  window.PTTripPlan={parse,iso,days,earliest,project,airlineAvailable};
 })();

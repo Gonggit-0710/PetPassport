@@ -577,7 +577,7 @@ PTX.TRAIN_START = -56; // PawTrip 권장: 출국 8주 전 시작 (훈련 기간�
 const SRC = {
   iata:{t:'IATA', u:'https://www.iata.org/contentassets/7712323d40264a11a71c8c8863d4c8f3/guidance_for_passengers_traveling_with_their_dog_or_cat_in_the_cabin_final.pdf'},
   iatack:{t:'IATA', u:'https://www.iata.org/contentassets/d7c512eb9a704ba2a8056e3186a31921/lar_en_excess_baggage_live_animal_acceptance_checklist.pdf'},
-  oz:{t:'아시아나', u:'https://flyasiana.com/C/KR/KO/contents/traveling-with-pets'},
+  ke:{t:'대한항공', u:'https://www.koreanair.com/contents/plan-your-travel/special-assistance/travel-with-pets/guide'},
   law:{t:'동물보호법', u:'https://mediahub.seoul.go.kr/archives/2007982'},
   ret:{t:'귀국 검역', u:'#return'},
   air:{t:'항공사 비교', u:'#airlines'}
@@ -654,10 +654,10 @@ PTX.views.prep = function(){
           <li><span>가벼운 식사는 <b>비행 최소 2시간 전</b>, 켄넬에 넣기 직전에 물 조금과 산책 (IATA)</span></li>
           <li>먹이와 물을 언제 줄지는 수의사와 먼저 상의하세요 (AVMA)</li>
           <li>진정제·안정제는 권장하지 않습니다. 심장·호흡 문제 위험이 커지고 대부분 항공사가 허용하지 않습니다 (AVMA, IATA)</li>
-          <li>아시아나항공은 안정제·수면제를 투여한 반려동물을 운송하지 않습니다</li>
-          <li>케이지는 새지 않아야 하고 바닥에 흡수 패드·담요를 깔아야 합니다 (IATA, 아시아나)</li>
+          <li>대한항공 위탁 운송 기준은 안정제·수면제를 투여하지 않은 반려동물만 허용합니다.</li>
+          <li>케이지에는 누수 방지 바닥과 흡수 패드 또는 담요를 준비하세요 (IATA, 대한항공).</li>
         </ul>
-        <div class="links"><a class="link" href="${SRC.iata.u}" target="_blank" rel="noopener">IATA 안내 ${PT.ICON.ext}</a><a class="link" href="https://www.avma.org/resources/pet-owners/petcare/traveling-your-pet-faq" target="_blank" rel="noopener">AVMA 안내 ${PT.ICON.ext}</a><a class="link" href="${SRC.oz.u}" target="_blank" rel="noopener">아시아나 반려동물 동반 ${PT.ICON.ext}</a></div>
+        <div class="links"><a class="link" href="${SRC.iata.u}" target="_blank" rel="noopener">IATA 안내 ${PT.ICON.ext}</a><a class="link" href="https://www.avma.org/resources/pet-owners/petcare/traveling-your-pet-faq" target="_blank" rel="noopener">AVMA 안내 ${PT.ICON.ext}</a><a class="link" href="${SRC.ke.u}" target="_blank" rel="noopener">대한항공 반려동물 동반 ${PT.ICON.ext}</a></div>
 
         <h3 class="sec-h">짐 싸기 리스트</h3>
         <div class="chips" role="group" aria-label="목록 종류">${Object.entries(PACK_TPL).map(([k,v])=>`<button class="chip" type="button" data-tpl="${k}" aria-pressed="${ps.tpl===k}">${v.name}</button>`).join('')}</div>

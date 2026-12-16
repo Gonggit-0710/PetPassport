@@ -57,7 +57,7 @@ def update_home(data, blog_posts=None):
     match=re.search(r"app.innerHTML = head\('준비하기 · 항공편 선택','(.*?)','(.*?)'\) \+ `(.*?)`;",source,re.S)
     if not match: raise ValueError('Flight view template not found')
     options=''.join(f'<option value="{html.escape(c["id"],quote=True)}"'+(' selected' if c['id']=='jp' else '')+f'>{html.escape(c["name"])}</option>' for c in data['countries'])
-    form=match[3].replace('${opts}',options).replace('${esc(state.weight)}','6').replace("${esc(state.breed||'')}",'').replace("${state.brachy?'checked':''}",'')
+    form=match[3].replace('${opts}',options).replace('${esc(state.weight)}','6').replace('${esc(state.fdep)}','').replace("${esc(state.breed||'')}",'').replace("${state.brachy?'checked':''}",'')
     if '${' in form: raise ValueError('Unresolved initial flight template')
     initial=f'<header class="page-head"><span class="num">준비하기 · 항공편 선택</span><h2>{match[1]}</h2><p>{match[2]}</p></header>'+form
     source=re.sub(r'(<main id="app" tabindex="-1">).*?(</main>)',lambda m:m[1]+initial+m[2],source,count=1,flags=re.S)
