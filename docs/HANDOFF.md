@@ -1,5 +1,10 @@
 # PawTrip 작업 인수인계
 
+## Codex 작업 위치와 게임 이전 지침 점검 — 2026-12-16 / Codex
+
+- PawTrip 홈페이지 프로젝트의 기본 폴더를 `C:\Dev\PetPassport\PetPassport`로 지정했습니다. 새 로컬 작업의 시작 위치와 Git 루트가 모두 이 경로이며, 원격은 `Gonggit-0710/PetPassport`로 확인했습니다. `C:\Dev\PawTrip4u_Blog` 보조 연결도 확인했습니다.
+- `AGENTS.md`에 실제 Git 루트, GoGoGong의 게임 홈페이지 담당 범위, 기존 게임 주소의 301 및 양쪽 `app-ads.txt` 호환 조건을 기록했습니다. `prepare_site.py`와 `check_release.py`가 PawTrip의 기존 `games/` 파일을 참조하는 것도 확인했습니다. 문서 변경을 로컬에 저장했습니다.
+
 ## 12월 누락 규정 점검 보완 — 2026-12-14 / Codex
 
 - 사용자 요청으로 11월 1일 반영본 이후 현재 홈페이지가 수치를 제공하는 12개국·국제선 6개 항공사·국내선 6곳·철도·현지 이동·검역·항체검사·비용을 공식 출처와 대조했습니다. 상세 근거·항목별 결과·접근 제한·후속 점검은 [12월 조사 기록](monthly-reviews/2026-12-14.md)에 있습니다.
