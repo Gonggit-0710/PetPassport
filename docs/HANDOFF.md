@@ -4,6 +4,8 @@
 
 - `/#airlines` 비교 표의 최소 너비가 본문보다 커서 오른쪽 주의·연락처 열이 처음 화면에서 잘려 보였습니다. `base.css`와 `index.html`을 수정해 넓은 본문에서는 6개 열을 본문 너비에 맞추고, 좁은 본문에서는 항공사별 항목을 줄을 나눠 표시합니다. 주의·연락처와 출처 링크가 좁은 폭에서도 줄바꿈되도록 했습니다.
 - 로컬 Chromium에서 320·390·768·1024·1280·1440·2017px 화면의 셀과 링크가 가로로 잘리지 않는 것을 확인했습니다. 모바일 견종 검색과 기존 아시아나 기록 링크도 검증했습니다. 단위·회귀 검사 23개와 공개 파일 125개 검사를 통과했습니다. 변경을 로컬에 저장했습니다.
+- [커밋 `4f06105`](https://github.com/Gonggit-0710/PetPassport/commit/4f0610560a8ce0beb2bf67174987ac27dfa00484)를 `main`에 푸시한 뒤 Cloudflare 자동 배포에 성공했습니다. 확인 당시 `pawtrip-web` 운영 버전 `a1c7a8a7`은 `Ready` 상태로 트래픽 100%를 처리했습니다. [Cloudflare 빌드 기록](https://dash.cloudflare.com/4c54467afae8b671f9cc0d0d5d04eb92/workers/services/view/pawtrip-web/production/builds/f8f666cb-3508-4843-a59f-09206b796125)
+- 배포 후 Chromium에서 실제 페이지를 열어 데스크톱 1440px에서는 6개 열이 본문 안에 들어오고, 모바일 390px에서는 항공사별 항목이 여러 줄로 표시되는 것을 확인했습니다. 두 화면 모두 가로 잘림 없이 ‘주의·연락처’ 제목, 전화번호, 공식 페이지 링크가 보였습니다. [PawTrip 항공사 비교](https://pawtrip.us/#airlines)
 
 ## 대한항공·아시아나 운항 통합 반영 — 2026-12-17 한국시간 / Codex
 
