@@ -16,6 +16,7 @@
 
 ### 배포와 기존 주소 검증
 
+- 프로젝트 분리 점검을 기록한 [커밋 `b776466`](https://github.com/Gonggit-0710/PetPassport/commit/b7764669d41a186b8876bfd67abd4a79a4e57f01)의 `main` 자동 배포가 2026년 12월 16일 19:16:43 UTC에 완료됐습니다. 확인 당시 `pawtrip-web` 운영 버전 `2757072c`는 `Ready` 상태로 트래픽 `100%`를 처리했습니다. 빌드·배포에는 54초가 걸렸습니다. 이 확인 결과는 인계 문서에 로컬로 기록했습니다. [Cloudflare 빌드 기록](https://dash.cloudflare.com/4c54467afae8b671f9cc0d0d5d04eb92/workers/services/view/pawtrip-web/production/builds/a3ec0440-ab12-4814-8c28-8bfc68416b7b)
 - PawTrip 작업 지침·인계 문서 변경 [커밋 `b34a78b`](https://github.com/Gonggit-0710/PetPassport/commit/b34a78b176f437effd711e1d718340979b3595f1)를 `main`에 푸시했습니다. Cloudflare 자동 배포에서 `pawtrip-web` 버전 `9a15f455`가 `Ready`, 운영 트래픽 `100%`로 확인됐습니다. 테스트 23개와 공개 파일 125개 검사가 통과했습니다. [Cloudflare 빌드 로그](https://dash.cloudflare.com/4c54467afae8b671f9cc0d0d5d04eb92/workers/services/view/pawtrip-web/production/builds/2f1c1812-594e-465d-b32d-ce80b54440a5)
 - GoGoGong의 독립 자동 배포 성공은 12월 14일 [배포 기록](#인계문서-github-게시자동-배포-성공-확정--2026-12-14--codex)에 있습니다. 이번 확인에서는 GoGoGong 운영 페이지 응답을 검증했습니다.
 - PawTrip 배포 후 홈페이지는 HTTP `200`이었습니다. 이전 게임 주소 6개는 각각 GoGoGong의 대응 주소로 HTTP `301` 이동했고 대상은 모두 `200`이었습니다. 방침 주소의 쿼리도 유지됐습니다. 두 도메인의 `/app-ads.txt`는 각각 `200 text/plain`이었고 응답 본문 59바이트가 일치했습니다.
