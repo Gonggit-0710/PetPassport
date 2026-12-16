@@ -296,6 +296,55 @@ table.cmp tbody th{font-size:15px;font-weight:700;white-space:nowrap}
 table.cmp tbody tr:last-child > *{border-bottom:0}
 table.cmp .dots{font-size:13px}
 
+.airline-compare-wrap { container: airline-compare / inline-size; }
+table.cmp.airline-compare { min-width: 0; table-layout: fixed; }
+table.cmp.airline-compare :is(th, td) {
+  width: auto;
+  padding: 14px clamp(8px, 1.1vw, 16px);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.airline-compare thead th:nth-child(1) { width: 14%; }
+.airline-compare thead th:nth-child(2),
+.airline-compare thead th:nth-child(3) { width: 16%; }
+.airline-compare thead th:nth-child(4) { width: 11%; }
+.airline-compare thead th:nth-child(5) { width: 18%; }
+.airline-compare .link { max-width: 100%; }
+.airline-compare .link svg { flex: none; }
+.airline-compare .kv dt,
+.airline-compare .tel,
+.airline-compare .flag { white-space: normal; }
+.airline-compare .compare-label { display: none; }
+
+@container airline-compare (max-width: 760px) {
+  table.cmp.airline-compare,
+  .airline-compare tbody { display: block; }
+  .airline-compare thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .airline-compare tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-bottom: 1px solid var(--line);
+  }
+  .airline-compare tbody tr:last-child { border-bottom: 0; }
+  table.cmp.airline-compare tbody :is(th, td) { padding: 12px 14px; border: 0; }
+  .airline-compare tbody th,
+  .airline-compare .compare-details { grid-column: 1 / -1; }
+  .airline-compare tbody th { background: var(--cream); }
+  .airline-compare .compare-label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: var(--t-micro);
+    font-weight: 700;
+  }
+}
+
 /* ---------- 광고 슬롯 ----------
    네이티브: 카드와 같은 형태·여백, '광고' 표기 + 크림 배경으로 구분 (AdSense 정책)
    최소 높이로 레이아웃 흔들림 방지, 링크·버튼과 간격 유지 */

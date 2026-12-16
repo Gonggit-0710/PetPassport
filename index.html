@@ -47,7 +47,7 @@
   2) 아래 스크립트 주석 해제, ca-pub 번호 입력
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
 -->
-<link rel="stylesheet" href="/base.css?v=28">
+<link rel="stylesheet" href="/base.css?v=29">
 <!-- seo:metadata --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pawtrip.us/#organization","name":"PawTrip","url":"https://pawtrip.us/","logo":"https://pawtrip.us/media/logo-light.svg"},{"@type":"WebSite","@id":"https://pawtrip.us/#website","name":"PawTrip","alternateName":"포트립","url":"https://pawtrip.us/","inLanguage":"ko","publisher":{"@id":"https://pawtrip.us/#organization"}}]}</script><!-- /seo:metadata -->
 </head>
 <body>
@@ -482,21 +482,25 @@
 
   // ---------- 항공사 비교 ----------
   function viewAirlines(){
+    const columns = ['항공사','기내 동반','위탁 수하물','단두종','요금 (편도·32kg 이하)','주의 · 연락처'];
+    const comparisonCell = (column, content, cssClass='') => `<td role="cell" class="${cssClass}"><span class="compare-label" aria-hidden="true">${columns[column]}</span>${content}</td>`;
     const rows = DATA.airlines.map(a=>{
-      if(a.merger) return `<tr><th scope="row">${esc(a.name)}<div style="margin-top:8px">${flag('warn','통합 전 기록')}</div></th><td colspan="5">${airlineTransition(a)}</td></tr>`;
+      if(a.merger) return `<tr role="row"><th scope="row" role="rowheader">${esc(a.name)}<div style="margin-top:8px">${flag('warn','통합 전 기록')}</div></th><td role="cell" class="compare-details" colspan="5">${airlineTransition(a)}</td></tr>`;
       const st = a.status==='verified'?flag('ok','공식 확인'):a.status==='partial'?flag('warn','일부 확인'):flag('bad','확인 대기');
       const ch = a.checked.allowed===true?`<b>${esc(a.checked.maxKg)}kg</b> 이하<br>${esc(a.checked.size||'')}`:a.checked.allowed===false?flag('bad','운송 안 함'):'—';
       const f = a.fees||{};
-      return `<tr><th scope="row">${esc(a.name)}<div style="margin-top:8px">${st}</div></th>
-        <td>${a.cabin.maxKg?`<b>${esc(a.cabin.maxKg)}kg</b> 이하<br>`:''}${esc(a.cabin.size||'')}${a.cabin.minAge?`<br>${esc(a.cabin.minAge)} 이상`:''}</td>
-        <td>${ch}${a.checked.note?`<p class="note">${esc(a.checked.note)}</p>`:''}</td>
-        <td>${a.brachyChecked===false?flag('bad','위탁 불가'):'해당 규정 없음'}</td>
-        <td>${f.short?`<div>단 ${esc(f.short)}</div><div>중 ${esc(f.mid)}</div><div>장 ${esc(f.long)}</div>${f.heavy?`<p class="note">${esc(f.heavy)}</p>`:''}`:'—'}</td>
-        <td>${a.banner?`<p class="note" style="margin:0 0 8px"><b>참고</b> ${esc(a.banner)}</p>`:''}<ul class="dots">${(a.notes||[]).map(n=>`<li>${esc(n)}</li>`).join('')}</ul>${contacts(a)?`<div style="margin-top:10px">${contacts(a)}</div>`:''}<div class="links" style="margin-top:10px"><a class="link" href="${esc(a.source.url)}" target="_blank" rel="noopener">공식 페이지 ${ICON.ext}</a>${a.source2?`<a class="link" href="${esc(a.source2.url)}" target="_blank" rel="noopener">${esc(a.source2.title)} ${ICON.ext}</a>`:''}</div></td></tr>`;
+      const cabin = `${a.cabin.maxKg?`<b>${esc(a.cabin.maxKg)}kg</b> 이하<br>`:''}${esc(a.cabin.size||'')}${a.cabin.minAge?`<br>${esc(a.cabin.minAge)} 이상`:''}`;
+      const checked = `${ch}${a.checked.note?`<p class="note">${esc(a.checked.note)}</p>`:''}`;
+      const brachy = a.brachyChecked===false?flag('bad','위탁 불가'):'해당 규정 없음';
+      const fees = f.short?`<div>단 ${esc(f.short)}</div><div>중 ${esc(f.mid)}</div><div>장 ${esc(f.long)}</div>${f.heavy?`<p class="note">${esc(f.heavy)}</p>`:''}`:'—';
+      const contact = contacts(a);
+      const details = `${a.banner?`<p class="note" style="margin:0 0 8px"><b>참고</b> ${esc(a.banner)}</p>`:''}<ul class="dots">${(a.notes||[]).map(n=>`<li>${esc(n)}</li>`).join('')}</ul>${contact?`<div style="margin-top:10px">${contact}</div>`:''}<div class="links" style="margin-top:10px"><a class="link" href="${esc(a.source.url)}" target="_blank" rel="noopener">공식 페이지 ${ICON.ext}</a>${a.source2?`<a class="link" href="${esc(a.source2.url)}" target="_blank" rel="noopener">${esc(a.source2.title)} ${ICON.ext}</a>`:''}</div>`;
+      return `<tr role="row"><th scope="row" role="rowheader">${esc(a.name)}<div style="margin-top:8px">${st}</div></th>
+        ${comparisonCell(1,cabin)}${comparisonCell(2,checked)}${comparisonCell(3,brachy)}${comparisonCell(4,fees)}${comparisonCell(5,details,'compare-details')}</tr>`;
     }).join('');
-    app.innerHTML = head('규정 · 항공사 비교','항공사 규정 한눈에 비교','기내·위탁 한도, 단두종 제한, 구간별 요금을 나란히 놓았습니다. 표는 옆으로 밀어서 볼 수 있습니다.') + `
+    app.innerHTML = head('규정 · 항공사 비교','항공사 규정 한눈에 비교','항공사별 기내·위탁 한도, 단두종 제한, 구간별 요금을 확인하세요.') + `
       <div class="panel" style="margin-bottom:16px"><div class="field" style="max-width:420px"><label for="breed">견종 이름으로 단두종 여부 확인</label><input type="text" id="breed" placeholder="예: 치와와, 시추, 푸들" value="${esc(state.breed||'')}"></div><p class="hint" id="breedOut" style="margin-top:10px"></p></div>
-      <div class="tablewrap"><table class="cmp"><thead><tr><th>항공사</th><th>기내 동반</th><th>위탁 수하물</th><th>단두종</th><th>요금 (편도·32kg 이하)</th><th>주의 · 연락처</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="tablewrap airline-compare-wrap"><table class="cmp airline-compare" role="table" aria-label="항공사별 반려동물 운송 규정"><thead role="rowgroup"><tr role="row">${columns.map(label=>`<th scope="col" role="columnheader">${label}</th>`).join('')}</tr></thead><tbody role="rowgroup">${rows}</tbody></table></div>
       <p class="hint" style="margin-top:12px">요금은 한국 출발 편도, 각 항공사 공식 페이지 기준 (확인일 ${esc(DATA.meta.verified)}). 운항 노선은 항공사마다 다르니 예약 전 확인하세요.</p>`;
     const inp = document.getElementById('breed');
     const check = ()=>{ state.breed = inp.value.trim(); const q=state.breed.replace(/\s/g,''); const out=document.getElementById('breedOut');
