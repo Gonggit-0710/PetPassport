@@ -1,9 +1,25 @@
 # PawTrip 작업 인수인계
 
-## Codex 작업 위치와 게임 이전 지침 점검 — 2026-12-16 / Codex
+## Codex 프로젝트 분리와 운영 검증 — 2026-12-16 / Codex
 
-- PawTrip 홈페이지 프로젝트의 기본 폴더를 `C:\Dev\PetPassport\PetPassport`로 지정했습니다. 새 로컬 작업의 시작 위치와 Git 루트가 모두 이 경로이며, 원격은 `Gonggit-0710/PetPassport`로 확인했습니다. `C:\Dev\PawTrip4u_Blog` 보조 연결도 확인했습니다.
-- `AGENTS.md`에 실제 Git 루트, GoGoGong의 게임 홈페이지 담당 범위, 기존 게임 주소의 301 및 양쪽 `app-ads.txt` 호환 조건을 기록했습니다. `prepare_site.py`와 `check_release.py`가 PawTrip의 기존 `games/` 파일을 참조하는 것도 확인했습니다. 문서 변경을 로컬에 저장했습니다.
+| Codex 프로젝트 | 기본 폴더 및 GitHub 원격 | 담당 범위 | 운영 배포 |
+|---|---|---|---|
+| PawTrip 홈페이지 | `C:\Dev\PetPassport\PetPassport` · `Gonggit-0710/PetPassport` | `pawtrip.us` 반려견 해외 동반 여행 서비스, 국가·항공사 규정, My Dog, PawLog | `main` 푸시 → Cloudflare Workers `pawtrip-web` |
+| GoGoGong Games | `C:\Dev\GoGoGong-web` · `Gonggit-0710/GoGoGong-web` | `gogogong.us` 게임 목록과 게임별 소개·지원·개인정보처리방침. 공개 소스는 `public/` | `main` 푸시 → Cloudflare Workers `gogogong-web` |
+
+### 작업 폴더 점검
+
+- 두 프로젝트의 새 로컬 작업에서 첫 PowerShell 호출의 시작 경로와 `git rev-parse --show-toplevel`이 각각 표의 기본 폴더와 일치했습니다. 두 Codex 프로젝트 간 연결 경로가 겹치지 않으며 Git 원격과 Cloudflare Worker도 각각 분리되어 있습니다.
+- PawTrip 프로젝트에는 기본 Git 루트 `C:\Dev\PetPassport\PetPassport`와 PawLog 초안·이미지용 보조 폴더 `C:\Dev\PawTrip4u_Blog`만 연결되어 있습니다. 사용자가 상위 `C:\Dev\PetPassport`의 보조 연결을 제거했고, Codex 프로젝트 목록에서 두 폴더만 남은 것을 확인했습니다.
+- GoGoGong은 기본 Git 루트 하나만 연결되어 있습니다. 이전 작업 폴더 `C:\ChatGPT\GoGoGong`은 연결 목록에서 빠져 있으며 과거 자료를 로컬에 보관합니다. 복사 명세 39개 파일의 해시를 대조했고 배포 저장소로 옮길 미반영 초안은 발견되지 않았습니다.
+- PawTrip의 `AGENTS.md`에 게임 페이지 이전 및 호환 조건을 기록했습니다. PawTrip에 남은 `games/` 파일은 `prepare_site.py`와 `check_release.py`가 참조하므로 보존합니다. 공개 게임 페이지 변경은 GoGoGong 웹 저장소에서 진행합니다.
+
+### 배포와 기존 주소 검증
+
+- PawTrip 작업 지침·인계 문서 변경 [커밋 `b34a78b`](https://github.com/Gonggit-0710/PetPassport/commit/b34a78b176f437effd711e1d718340979b3595f1)를 `main`에 푸시했습니다. Cloudflare 자동 배포에서 `pawtrip-web` 버전 `9a15f455`가 `Ready`, 운영 트래픽 `100%`로 확인됐습니다. 테스트 23개와 공개 파일 125개 검사가 통과했습니다. [Cloudflare 빌드 로그](https://dash.cloudflare.com/4c54467afae8b671f9cc0d0d5d04eb92/workers/services/view/pawtrip-web/production/builds/2f1c1812-594e-465d-b32d-ce80b54440a5)
+- GoGoGong의 독립 자동 배포 성공은 12월 14일 [배포 기록](#인계문서-github-게시자동-배포-성공-확정--2026-12-14--codex)에 있습니다. 이번 확인에서는 GoGoGong 운영 페이지 응답을 검증했습니다.
+- PawTrip 배포 후 홈페이지는 HTTP `200`이었습니다. 이전 게임 주소 6개는 각각 GoGoGong의 대응 주소로 HTTP `301` 이동했고 대상은 모두 `200`이었습니다. 방침 주소의 쿼리도 유지됐습니다. 두 도메인의 `/app-ads.txt`는 각각 `200 text/plain`이었고 응답 본문 59바이트가 일치했습니다.
+- 실제 브라우저에서 기존 [한국어 `#ko`](https://pawtrip.us/games/not-the-vacuum/privacy/#ko)와 [영어 `#en`](https://pawtrip.us/games/not-the-vacuum/privacy/#en) 주소를 각각 열었습니다. 최종 주소에 같은 앵커가 남았고, 각각 [개인정보처리방침](https://gogogong.us/not-the-vacuum/privacy/#ko)과 [Privacy Policy](https://gogogong.us/not-the-vacuum/privacy/#en) 제목이 화면 상단에 나타났습니다.
 
 ## 12월 누락 규정 점검 보완 — 2026-12-14 / Codex
 
